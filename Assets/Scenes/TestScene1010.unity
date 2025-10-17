@@ -708,8 +708,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3284177850133705964, guid: f24ca754790b36743a91502d1d149334,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1225084077}
   m_SourcePrefab: {fileID: 100100000, guid: f24ca754790b36743a91502d1d149334, type: 3}
+--- !u!1 &1225084076 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3284177850133705964, guid: f24ca754790b36743a91502d1d149334,
+    type: 3}
+  m_PrefabInstance: {fileID: 1061270558}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1225084077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1225084076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdeaff2e59ed19449a5f0d4872d2c627, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationJson: {fileID: 4900000, guid: fac60b4fac0c2454d9c6bb15595464ed, type: 3}
+  rootBone: {fileID: 0}
+  playOnStart: 0
+  loop: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
