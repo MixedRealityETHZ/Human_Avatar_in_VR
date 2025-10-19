@@ -773,20 +773,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   smplxRoot: {fileID: 1748919676}
-  motionJsonFile: {fileID: 4900000, guid: 98af99c683dc7654986da7e946e4698b, type: 3}
+  motionJsonFile: {fileID: 4900000, guid: eacb517145381824e908348601869092, type: 3}
   playOnStart: 1
   loop: 1
   speedMultiplier: 1
   animateHands: 1
   applyTranslation: 1
   applyRootRotation: 1
-  convertTranslation: 0
-  convertRotations: 0
-  swapLeftRight: 1
-  translationScale: {x: 1, y: 1, z: 1}
-  invertArmRotations: 1
-  flipRootOrientation: 0
-  flipAxis: {x: 1, y: 0, z: 0}
   showDebugInfo: 0
   showGizmos: 0
 --- !u!4 &1748919676 stripped
