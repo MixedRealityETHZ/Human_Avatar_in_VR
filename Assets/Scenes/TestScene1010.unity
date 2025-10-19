@@ -668,7 +668,7 @@ PrefabInstance:
     - target: {fileID: 2799109171836661334, guid: f24ca754790b36743a91502d1d149334,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2799109171836661334, guid: f24ca754790b36743a91502d1d149334,
         type: 3}
@@ -678,7 +678,7 @@ PrefabInstance:
     - target: {fileID: 2799109171836661334, guid: f24ca754790b36743a91502d1d149334,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2799109171836661334, guid: f24ca754790b36743a91502d1d149334,
         type: 3}
@@ -693,7 +693,7 @@ PrefabInstance:
     - target: {fileID: 2799109171836661334, guid: f24ca754790b36743a91502d1d149334,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2799109171836661334, guid: f24ca754790b36743a91502d1d149334,
         type: 3}
@@ -705,6 +705,46 @@ PrefabInstance:
       propertyPath: m_Name
       value: smplx-neutral
       objectReference: {fileID: 0}
+    - target: {fileID: 8823316485904263882, guid: f24ca754790b36743a91502d1d149334,
+        type: 3}
+      propertyPath: showJointPositions
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8906880297349900603, guid: f24ca754790b36743a91502d1d149334,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8906880297349900603, guid: f24ca754790b36743a91502d1d149334,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8906880297349900603, guid: f24ca754790b36743a91502d1d149334,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8906880297349900603, guid: f24ca754790b36743a91502d1d149334,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8906880297349900603, guid: f24ca754790b36743a91502d1d149334,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8906880297349900603, guid: f24ca754790b36743a91502d1d149334,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8906880297349900603, guid: f24ca754790b36743a91502d1d149334,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -712,7 +752,7 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3284177850133705964, guid: f24ca754790b36743a91502d1d149334,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1225084077}
+      addedObject: {fileID: 1225084080}
   m_SourcePrefab: {fileID: 100100000, guid: f24ca754790b36743a91502d1d149334, type: 3}
 --- !u!1 &1225084076 stripped
 GameObject:
@@ -720,7 +760,7 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 1061270558}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1225084077
+--- !u!114 &1225084080
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -732,10 +772,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdeaff2e59ed19449a5f0d4872d2c627, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animationJson: {fileID: 4900000, guid: fac60b4fac0c2454d9c6bb15595464ed, type: 3}
-  rootBone: {fileID: 0}
-  playOnStart: 0
+  smplxRoot: {fileID: 1748919676}
+  motionJsonFile: {fileID: 4900000, guid: 98af99c683dc7654986da7e946e4698b, type: 3}
+  playOnStart: 1
   loop: 1
+  speedMultiplier: 1
+  animateHands: 1
+  applyTranslation: 1
+  applyRootRotation: 1
+  convertTranslation: 0
+  convertRotations: 0
+  swapLeftRight: 1
+  translationScale: {x: 1, y: 1, z: 1}
+  invertArmRotations: 1
+  flipRootOrientation: 0
+  flipAxis: {x: 1, y: 0, z: 0}
+  showDebugInfo: 0
+  showGizmos: 0
+--- !u!4 &1748919676 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5577096204918854253, guid: f24ca754790b36743a91502d1d149334,
+    type: 3}
+  m_PrefabInstance: {fileID: 1061270558}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
