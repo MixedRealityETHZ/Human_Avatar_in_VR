@@ -4,6 +4,9 @@ import os
 import argparse
 from pathlib import Path
 
+# Base output directory - all files will be saved here
+BASE_OUTPUT_DIR = Path("Assets/Animations")
+
 def convert_amass_to_json(npz_path, output_path, verbose=True):
     """
     Convert AMASS .npz file to JSON format for Unity.
@@ -88,23 +91,20 @@ def convert_amass_to_json(npz_path, output_path, verbose=True):
         print(f"✗ Error: {e}")
         return None  # None indicates error, False indicates skip
 
-def batch_convert_amass_directory(input_dir, output_dir, verbose=True):
+def batch_convert_amass_directory(input_dir, verbose=True):
     """
     Convert all .npz files in a directory to JSON.
+    Files are saved to Assets/Animations/ preserving the full input directory structure.
     
     Args:
         input_dir: Directory containing AMASS .npz files
-        output_dir: Directory where JSON files will be saved
         verbose: Print detailed information
     """
     input_path = Path(input_dir)
-    output_path = Path(output_dir)
     
     if not input_path.exists():
         print(f"Error: Input directory does not exist: {input_dir}")
         return
-    
-    output_path.mkdir(parents=True, exist_ok=True)
     
     npz_files = list(input_path.rglob('*.npz'))
     
@@ -113,7 +113,7 @@ def batch_convert_amass_directory(input_dir, output_dir, verbose=True):
         return
     
     print(f"\nFound {len(npz_files)} .npz files")
-    print(f"Output directory: {output_dir}\n")
+    print(f"Output base directory: {BASE_OUTPUT_DIR}\n")
     print("-" * 60)
     
     success_count = 0
@@ -121,14 +121,14 @@ def batch_convert_amass_directory(input_dir, output_dir, verbose=True):
     error_count = 0
     
     for i, npz_file in enumerate(npz_files, 1):
-        # Maintain directory structure
-        relative_path = npz_file.relative_to(input_path)
-        json_file = output_path / relative_path.with_suffix('.json')
-        json_file.parent.mkdir(parents=True, exist_ok=True)
+        # Preserve full directory structure in output
+        # Convert input path to output path: input.npz -> Assets/Animations/input.json
+        output_file = BASE_OUTPUT_DIR / npz_file.with_suffix('.json')
+        output_file.parent.mkdir(parents=True, exist_ok=True)
         
         print(f"\n[{i}/{len(npz_files)}]", end=" ")
         
-        result = convert_amass_to_json(str(npz_file), str(json_file), verbose=verbose)
+        result = convert_amass_to_json(str(npz_file), str(output_file), verbose=verbose)
         if result is True:
             success_count += 1
         elif result is False:
@@ -145,29 +145,26 @@ def batch_convert_amass_directory(input_dir, output_dir, verbose=True):
 
 def main():
     parser = argparse.ArgumentParser(
-        description='Convert AMASS .npz files to JSON format for Unity SMPL-X animation',
+        description='Convert AMASS .npz files to JSON format for Unity SMPL-X animation.\nOutput is automatically saved to Assets/Animations/ preserving directory structure.',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
   # Convert a single file
-  python convert_amass.py motion.npz motion.json
+  python convert_amass.py AMASS/ACCAD/Female1General_c3d/A1_-_Stand_stageii.npz
+  Output: Assets/Animations/AMASS/ACCAD/Female1General_c3d/A1_-_Stand_stageii.json
   
   # Convert entire directory
-  python convert_amass.py AMASS/CMU UnityAssets/Motions/CMU
+  python convert_amass.py AMASS/CMU
+  Output: Assets/Animations/AMASS/CMU/.../*.json
   
   # Batch convert with less verbose output
-  python convert_amass.py AMASS/CMU Motions/CMU --quiet
+  python convert_amass.py AMASS/ACCAD --quiet
         """
     )
     
     parser.add_argument(
         'input',
         help='Input .npz file or directory containing .npz files'
-    )
-    
-    parser.add_argument(
-        'output',
-        help='Output .json file or directory for batch conversion'
     )
     
     parser.add_argument(
@@ -179,7 +176,6 @@ Examples:
     args = parser.parse_args()
     
     input_path = Path(args.input)
-    output_path = Path(args.output)
     verbose = not args.quiet
     
     # Check if input exists
@@ -194,9 +190,8 @@ Examples:
             print(f"Error: Input file must be .npz format, got: {input_path.suffix}")
             return
         
-        # Ensure output has .json extension
-        if output_path.suffix != '.json':
-            output_path = output_path.with_suffix('.json')
+        # Construct output path: Assets/Animations/{input_path}.json
+        output_path = BASE_OUTPUT_DIR / input_path.with_suffix('.json')
         
         # Create output directory if needed
         output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -204,6 +199,7 @@ Examples:
         print("=" * 60)
         print("AMASS to JSON Converter - Single File Mode")
         print("=" * 60)
+        print(f"Output will be saved to: {output_path}")
         
         convert_amass_to_json(str(input_path), str(output_path), verbose=verbose)
         
@@ -213,7 +209,7 @@ Examples:
         print("AMASS to JSON Converter - Batch Mode")
         print("=" * 60)
         
-        batch_convert_amass_directory(str(input_path), str(output_path), verbose=verbose)
+        batch_convert_amass_directory(str(input_path), verbose=verbose)
         
     else:
         print(f"Error: Invalid input path: {args.input}")
