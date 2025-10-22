@@ -33,10 +33,11 @@ public class AMASSMotionPlayer : MonoBehaviour
 
     private MotionDataParsed motionData;
     private Dictionary<string, Transform> jointMap;
-    private int currentFrame = 0;
+    private int currentFrame = 0 ;
     private float frameTimer = 0f;
     private float frameDuration;
     private bool isPlaying = false;
+    private Vector3 initPelvisPosition = Vector3.zero;
 
     // SMPL-X body joint names with left/right SWAPPED for Unity compatibility
     // Array index matches AMASS data index, but names are swapped left<->right
@@ -110,6 +111,11 @@ public class AMASSMotionPlayer : MonoBehaviour
         {
             Debug.LogError("SMPL-X root not assigned!");
             return;
+        }
+        else
+        {
+            Quaternion correction = Quaternion.Euler(-90f, 180f, 0f);
+            smplxRoot.localRotation *= correction;
         }
 
         if (motionJsonFile != null)
@@ -235,6 +241,10 @@ public class AMASSMotionPlayer : MonoBehaviour
             if (joint != null)
             {
                 jointMap[jointName] = joint;
+                if (jointName == "pelvis")
+                {
+                    initPelvisPosition = joint.localPosition;
+                }
             }
             else
             {
@@ -329,12 +339,12 @@ public class AMASSMotionPlayer : MonoBehaviour
         if (applyTranslation && motionData.trans != null && frameIndex < motionData.trans.Length)
         {
             Vector3 translation = new Vector3(
-                motionData.trans[frameIndex][0],
-                motionData.trans[frameIndex][1],
-                motionData.trans[frameIndex][2]
+                motionData.trans[frameIndex][0] - motionData.trans[0][0],
+                motionData.trans[frameIndex][1] - motionData.trans[0][1],
+                motionData.trans[frameIndex][2] - motionData.trans[0][2]
             );
 
-            smplxRoot.localPosition = translation;
+            jointMap["pelvis"].localPosition = initPelvisPosition + translation;
         }
 
         // Apply global orientation (root rotation)
@@ -347,6 +357,7 @@ public class AMASSMotionPlayer : MonoBehaviour
             );
 
             Quaternion globalRotation = AxisAngleToQuaternion(globalAxisAngle);
+            Debug.Log("frame " + frameIndex + " global rotation: " + globalRotation.eulerAngles);
 
             // Apply to pelvis, not root container
             if (jointMap.ContainsKey("pelvis") && jointMap["pelvis"] != null)
@@ -370,7 +381,7 @@ public class AMASSMotionPlayer : MonoBehaviour
         if (motionData.body_pose == null || frameIndex >= motionData.body_pose.Length)
             return;
 
-        // Body pose has 63 values (21 joints ¡Á 3) for joints 1-21
+        // Body pose has 63 values (21 joints ï¿½ï¿½ 3) for joints 1-21
         // Joint 0 (pelvis) rotation is handled by global_orient
         for (int i = 1; i < BODY_JOINT_NAMES.Length; i++)
         {
@@ -397,8 +408,8 @@ public class AMASSMotionPlayer : MonoBehaviour
     void ApplyHandPoses(int frameIndex)
     {
         // Swap hand data (left <-> right) for Unity SMPL-X compatibility
-        // AMASS left_hand_pose ¡ú Unity right hand
-        // AMASS right_hand_pose ¡ú Unity left hand
+        // AMASS left_hand_pose ï¿½ï¿½ Unity right hand
+        // AMASS right_hand_pose ï¿½ï¿½ Unity left hand
         float[][] leftHandData = motionData.right_hand_pose;
         float[][] rightHandData = motionData.left_hand_pose;
 
@@ -540,11 +551,11 @@ public class AMASSMotionPlayer : MonoBehaviour
         }
 
         // Draw root position
-        if (smplxRoot != null)
-        {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(smplxRoot.position, 0.05f);
-        }
+        //if (smplxRoot != null)
+        //{
+        //    Gizmos.color = Color.red;
+        //    Gizmos.DrawWireSphere(smplxRoot.position, 0.05f);
+        //}
     }
 }
 
