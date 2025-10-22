@@ -43,28 +43,28 @@ public class AMASSMotionPlayer : MonoBehaviour
     // Array index matches AMASS data index, but names are swapped left<->right
     private readonly string[] BODY_JOINT_NAMES = new string[]
     {
-    "pelvis",           // 0 - Root
-    "right_hip",        // 1 - reads left_hip data
-    "left_hip",         // 2 - reads right_hip data
-    "spine1",           // 3
-    "right_knee",       // 4 - reads left_knee data
-    "left_knee",        // 5 - reads right_knee data
-    "spine2",           // 6
-    "right_ankle",      // 7 - reads left_ankle data
-    "left_ankle",       // 8 - reads right_ankle data
-    "spine3",           // 9
-    "right_foot",       // 10 - reads left_foot data
-    "left_foot",        // 11 - reads right_foot data
-    "neck",             // 12
-    "right_collar",     // 13 - reads left_collar data
-    "left_collar",      // 14 - reads right_collar data
-    "head",             // 15
-    "right_shoulder",   // 16 - reads left_shoulder data
-    "left_shoulder",    // 17 - reads right_shoulder data
-    "right_elbow",      // 18 - reads left_elbow data
-    "left_elbow",       // 19 - reads right_elbow data
-    "right_wrist",      // 20 - reads left_wrist data
-    "left_wrist"        // 21 - reads right_wrist data
+        "pelvis",           // 0 - Root
+        "left_hip",         // 1
+        "right_hip",        // 2
+        "spine1",           // 3
+        "left_knee",        // 4
+        "right_knee",       // 5
+        "spine2",           // 6
+        "left_ankle",       // 7
+        "right_ankle",      // 8
+        "spine3",           // 9
+        "left_foot",        // 10
+        "right_foot",       // 11
+        "neck",             // 12
+        "left_collar",      // 13
+        "right_collar",     // 14
+        "head",             // 15
+        "left_shoulder",    // 16
+        "right_shoulder",   // 17
+        "left_elbow",       // 18
+        "right_elbow",      // 19
+        "left_wrist",       // 20
+        "right_wrist"       // 21
     };
 
     // SMPL-X hand joint names (15 joints per hand) - REVERSED ORDER
@@ -75,20 +75,15 @@ public class AMASSMotionPlayer : MonoBehaviour
         "left_pinky1", "left_pinky2", "left_pinky3",
         "left_ring1", "left_ring2", "left_ring3",
         "left_thumb1", "left_thumb2", "left_thumb3"
-
-
     };
 
     private readonly string[] RIGHT_HAND_JOINT_NAMES = new string[]
     {
-
         "right_index1", "right_index2", "right_index3",
         "right_middle1", "right_middle2", "right_middle3",
         "right_pinky1", "right_pinky2", "right_pinky3",
         "right_ring1", "right_ring2", "right_ring3",
         "right_thumb1", "right_thumb2", "right_thumb3"
-
-
     };
 
     // Helper class for parsing the JSON properly
@@ -244,6 +239,8 @@ public class AMASSMotionPlayer : MonoBehaviour
                 if (jointName == "pelvis")
                 {
                     initPelvisPosition = joint.localPosition;
+                    initPelvisPosition.x = -initPelvisPosition.x; // Invert X for Unity coordinate system
+
                 }
             }
             else
@@ -335,18 +332,6 @@ public class AMASSMotionPlayer : MonoBehaviour
     {
         if (frameIndex < 0 || frameIndex >= motionData.num_frames) return;
 
-        // Apply root translation (global position)
-        if (applyTranslation && motionData.trans != null && frameIndex < motionData.trans.Length)
-        {
-            Vector3 translation = new Vector3(
-                motionData.trans[frameIndex][0] - motionData.trans[0][0],
-                motionData.trans[frameIndex][1] - motionData.trans[0][1],
-                motionData.trans[frameIndex][2] - motionData.trans[0][2]
-            );
-
-            jointMap["pelvis"].localPosition = initPelvisPosition + translation;
-        }
-
         // Apply global orientation (root rotation)
         if (applyRootRotation && motionData.global_orient != null && frameIndex < motionData.global_orient.Length)
         {
@@ -364,6 +349,18 @@ public class AMASSMotionPlayer : MonoBehaviour
             {
                 jointMap["pelvis"].localRotation = globalRotation;
             }
+        }
+
+        // Apply root translation (global position)
+        if (applyTranslation && motionData.trans != null && frameIndex < motionData.trans.Length)
+        {
+            Vector3 translation = new Vector3(
+                -(motionData.trans[frameIndex][0] - motionData.trans[0][0]), // Invert X for Unity coordinate system
+                (motionData.trans[frameIndex][1] - motionData.trans[0][1]),
+                (motionData.trans[frameIndex][2] - motionData.trans[0][2])
+            );
+
+            jointMap["pelvis"].localPosition = initPelvisPosition + translation;
         }
 
         // Apply body pose (21 joints, excluding root)
@@ -407,11 +404,8 @@ public class AMASSMotionPlayer : MonoBehaviour
 
     void ApplyHandPoses(int frameIndex)
     {
-        // Swap hand data (left <-> right) for Unity SMPL-X compatibility
-        // AMASS left_hand_pose �� Unity right hand
-        // AMASS right_hand_pose �� Unity left hand
-        float[][] leftHandData = motionData.right_hand_pose;
-        float[][] rightHandData = motionData.left_hand_pose;
+        float[][] leftHandData = motionData.left_hand_pose;
+        float[][] rightHandData = motionData.right_hand_pose;
 
         // Left hand - apply 45 parameters to 15 finger joints
         if (leftHandData != null && frameIndex < leftHandData.Length)
@@ -472,6 +466,9 @@ public class AMASSMotionPlayer : MonoBehaviour
         }
 
         Vector3 axis = axisAngle / angle;
+        // Invert axis for Unity coordinate system
+        axis.y = -axis.y;
+        axis.z = -axis.z;
         return Quaternion.AngleAxis(angle * Mathf.Rad2Deg, axis);
     }
 
