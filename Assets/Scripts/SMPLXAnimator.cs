@@ -111,11 +111,6 @@ public class AMASSMotionPlayer : MonoBehaviour
             Debug.LogError("SMPL-X root not assigned!");
             return;
         }
-        else
-        {
-            Quaternion correction = Quaternion.Euler(-90f, 180f, 0f);
-            smplxRoot.localRotation *= correction;
-        }
 
         if (motionJsonFile != null)
         {
@@ -365,10 +360,10 @@ public class AMASSMotionPlayer : MonoBehaviour
                 motionData.global_orient[frameIndex][2]
             );
 
-            Quaternion globalRotation = AxisAngleToQuaternion(globalAxisAngle);
-            //Debug.Log("frame " + frameIndex + " global rotation: " + globalRotation.eulerAngles);
+            // Use specialized conversion that includes coordinate system transformation
+            Quaternion globalRotation = GlobalOrientationToQuaternion(globalAxisAngle);
 
-            // Apply to pelvis, not root container
+            // Apply to pelvis
             if (jointMap.ContainsKey("pelvis") && jointMap["pelvis"] != null)
             {
                 jointMap["pelvis"].localRotation = globalRotation;
@@ -384,7 +379,11 @@ public class AMASSMotionPlayer : MonoBehaviour
                 (motionData.trans[frameIndex][2] - motionData.trans[0][2])
             );
 
-            jointMap["pelvis"].localPosition = initPelvisPosition + translation;
+            // Apply same coordinate system transformation to translation
+            Quaternion coordinateCorrection = Quaternion.Euler(-90f, 180f, 0f);
+            Vector3 transformedTranslation = coordinateCorrection * translation;
+
+            jointMap["pelvis"].localPosition = initPelvisPosition + transformedTranslation;
         }
 
         // Apply body pose (21 joints, excluding root)
@@ -402,7 +401,7 @@ public class AMASSMotionPlayer : MonoBehaviour
         if (motionData.body_pose == null || frameIndex >= motionData.body_pose.Length)
             return;
 
-        // Body pose has 63 values (21 joints �� 3) for joints 1-21
+        // Body pose has 63 values (21 joints x 3) for joints 1-21
         // Joint 0 (pelvis) rotation is handled by global_orient
         for (int i = 1; i < BODY_JOINT_NAMES.Length; i++)
         {
@@ -494,6 +493,21 @@ public class AMASSMotionPlayer : MonoBehaviour
         axis.y = -axis.y;
         axis.z = -axis.z;
         return Quaternion.AngleAxis(angle * Mathf.Rad2Deg, axis);
+    }
+
+    // Converts AMASS global orientation axis-angle to Unity quaternion with proper coordinate system transformation
+    // This incorporates the coordinate system conversion directly, eliminating need for root correction
+    Quaternion GlobalOrientationToQuaternion(Vector3 axisAngle)
+    {
+        // First convert from AMASS axis-angle to quaternion with coordinate conversion
+        Quaternion amassRotation = AxisAngleToQuaternion(axisAngle);
+
+        // Apply coordinate system transformation: Euler(-90, 180, 0)
+        // This aligns AMASS coordinate system with Unity's coordinate system
+        Quaternion coordinateCorrection = Quaternion.Euler(-90f, 180f, 0f);
+
+        // Combine: correction is applied in parent space, so we do correction * amassRotation
+        return coordinateCorrection * amassRotation;
     }
 
     Transform FindDeepChild(Transform parent, string name)
