@@ -8,6 +8,8 @@ public class AMASSMotionPlayer : MonoBehaviour
     [Header("SMPL-X Model")]
     [Tooltip("Root transform of your SMPL-X model")]
     public Transform smplxRoot;
+    [Tooltip("SMPLX component for ground snapping and model operations")]
+    public SMPLX smplxComponent;
 
     [Header("Motion Data")]
     [Tooltip("JSON file converted from AMASS .npz")]
@@ -21,11 +23,13 @@ public class AMASSMotionPlayer : MonoBehaviour
 
     [Header("Animation Options")]
     [Tooltip("Animate hand poses (if available in data)")]
-    public bool animateHands = true;
+    public bool animateHands = false;
     [Tooltip("Apply root translation (body movement in space)")]
     public bool applyTranslation = true;
     [Tooltip("Apply root rotation")]
     public bool applyRootRotation = true;
+    [Tooltip("Automatically snap model feet to ground plane when animation starts")]
+    public bool autoSnapToGround = true;
 
     [Header("Debug")]
     public bool showDebugInfo = false;
@@ -279,6 +283,14 @@ public class AMASSMotionPlayer : MonoBehaviour
         isPlaying = true;
         currentFrame = 0;
         frameTimer = 0f;
+
+        // Snap to ground if enabled and component is available
+        if (autoSnapToGround && smplxComponent != null)
+        {
+            // Apply first frame before snapping to ensure proper positioning
+            ApplyFrame(0);
+            smplxComponent.SnapToGroundPlane();
+        }
     }
 
     public void Pause()
@@ -298,6 +310,18 @@ public class AMASSMotionPlayer : MonoBehaviour
         if (motionData == null) return;
         currentFrame = Mathf.Clamp(frame, 0, motionData.num_frames - 1);
         ApplyFrame(currentFrame);
+    }
+
+    public void SnapToGround()
+    {
+        if (smplxComponent != null)
+        {
+            smplxComponent.SnapToGroundPlane();
+        }
+        else
+        {
+            Debug.LogWarning("SMPLX component not assigned! Cannot snap to ground.");
+        }
     }
 
     void Update()
@@ -342,7 +366,7 @@ public class AMASSMotionPlayer : MonoBehaviour
             );
 
             Quaternion globalRotation = AxisAngleToQuaternion(globalAxisAngle);
-            Debug.Log("frame " + frameIndex + " global rotation: " + globalRotation.eulerAngles);
+            //Debug.Log("frame " + frameIndex + " global rotation: " + globalRotation.eulerAngles);
 
             // Apply to pelvis, not root container
             if (jointMap.ContainsKey("pelvis") && jointMap["pelvis"] != null)
