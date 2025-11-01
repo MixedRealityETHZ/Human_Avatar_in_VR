@@ -8,40 +8,75 @@ using TMPro;
 
 public class RadialSelection : MonoBehaviour
 {
+    public enum HandSide { Left, Right }
+
+    [Header("Hand Configuration")]
+    public HandSide handSide = HandSide.Left;
+
+    [Header("Objects")]
     public GameObject radialPrefab;
     public Transform radialPartCanvas;
-    public float spacing = 10;
 
+    [Header("UI settings")]
     public Color highlightColor = new Color(0.133f, 0.341f, 0.478f); // #22577A
     public Color normalColor = new Color(0.533f, 0.812f, 1f);
 
     [Header("Text Settings")]
     public TMP_FontAsset font;
-    public float fontSize = 24f;
-    public Color textColor = Color.white;
 
     private int selectedIndex = -1;
     private int itemNum = 8;
     private List<GameObject> spawnedItems = new List<GameObject>();
     private List<GameObject> spawnedTexts = new List<GameObject>();
-    private float textRadiusRatio = 0.8f; 
+
+    // UI configuration: make public to edit
+    private float spacing = 10;
+    private float textRadiusRatio = 0.8f;
+    private float fontSize = 24f;
+    private Color textColor = Color.black;
 
 
     void Start()
     {
-        //SpawnRadialPart();
     }
+
     void Update()
     {
-        // show menu while space is held
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        // Check for trigger press (keyboard or VR)
+        bool triggerPressed = false;
+        bool triggerReleased = false;
+
+        // keyboard input
+        if (Keyboard.current != null)
+        {
+            Key triggerKey = handSide == HandSide.Left ? Key.Space : Key.Enter;
+
+            if (Keyboard.current[triggerKey].wasPressedThisFrame)
+                triggerPressed = true;
+            if (Keyboard.current[triggerKey].wasReleasedThisFrame)
+                triggerReleased = true;
+        }
+
+        // VR trigger
+        if (Gamepad.current != null)
+        {
+            var trigger = handSide == HandSide.Left ? Gamepad.current.leftTrigger : Gamepad.current.rightTrigger;
+
+            if (trigger.wasPressedThisFrame)
+                triggerPressed = true;
+            if (trigger.wasReleasedThisFrame)
+                triggerReleased = true;
+        }
+
+        // show menu on trigger press
+        if (triggerPressed)
         {
             SpawnRadialPart();
             SetMenuVisible(true);
         }
 
-        // hide menu on release
-        if (Keyboard.current.spaceKey.wasReleasedThisFrame)
+        // hide menu on trigger release
+        if (triggerReleased)
         {
             if (selectedIndex != -1)
             {
@@ -54,7 +89,7 @@ public class RadialSelection : MonoBehaviour
 
         // only allow selection when menu is open
         if (radialPartCanvas.gameObject.activeSelf)
-            KeyboardSelect();
+            HandleSelection();
     }
 
     void SetMenuVisible(bool visible)
@@ -81,7 +116,7 @@ public class RadialSelection : MonoBehaviour
 
         for (int i = 0; i < itemNum; i++)
         {
-            float angle = - i * 360f / itemNum + ((360f / itemNum - spacing) / 2f);
+            float angle = -i * 360f / itemNum + ((360f / itemNum - spacing) / 2f);
             Vector3 radialPartEulerAngle = new Vector3(0, 0, angle);
 
             GameObject spawnedRadialItem = Instantiate(radialPrefab, radialPartCanvas);
@@ -94,7 +129,7 @@ public class RadialSelection : MonoBehaviour
 
             spawnedItems.Add(spawnedRadialItem);
 
-            // Crea il testo per questo elemento
+            // TEXT
             GameObject textObj = new GameObject($"Text_{i}");
             textObj.transform.SetParent(radialPartCanvas, false);
 
@@ -107,12 +142,9 @@ public class RadialSelection : MonoBehaviour
             if (font != null)
                 textComponent.font = font;
 
-            // Calcola la posizione del testo
-            // L'angolo del centro dell'elemento (senza offset iniziale)
             float centerAngle = i * 360f / itemNum;
             float angleRad = centerAngle * Mathf.Deg2Rad;
 
-            // Posiziona il testo al raggio specificato
             float textRadius = canvasRadius * textRadiusRatio;
             Vector2 textPos = new Vector2(
                 Mathf.Sin(angleRad) * textRadius,
@@ -123,35 +155,66 @@ public class RadialSelection : MonoBehaviour
             textRect.anchoredPosition = textPos;
             textRect.sizeDelta = new Vector2(100, 50);
 
-            // Il testo rimane sempre dritto (non ruota con l'elemento)
+            // ensures text doesn't rotate
             textRect.localRotation = Quaternion.identity;
 
             spawnedTexts.Add(textObj);
         }
     }
-    void KeyboardSelect()
+
+    void HandleSelection()
     {
         Vector2 inputDir = Vector2.zero;
 
-        if (Keyboard.current.wKey.isPressed) inputDir.y += 1;
-        if (Keyboard.current.xKey.isPressed) inputDir.y -= 1;
-        if (Keyboard.current.dKey.isPressed) inputDir.x += 1;
-        if (Keyboard.current.aKey.isPressed) inputDir.x -= 1;
+        // keyboard input based on hand side
+        if (Keyboard.current != null)
+        {
+            if (handSide == HandSide.Left)
+            {
+                // left hand keys: QWEADZXC
+                if (Keyboard.current.wKey.isPressed) inputDir.y += 1;
+                if (Keyboard.current.xKey.isPressed) inputDir.y -= 1;
+                if (Keyboard.current.dKey.isPressed) inputDir.x += 1;
+                if (Keyboard.current.aKey.isPressed) inputDir.x -= 1;
 
-        if (Keyboard.current.qKey.isPressed) inputDir += new Vector2(-1, 1);
-        if (Keyboard.current.eKey.isPressed) inputDir += new Vector2(1, 1);
-        if (Keyboard.current.zKey.isPressed) inputDir += new Vector2(-1, -1);
-        if (Keyboard.current.cKey.isPressed) inputDir += new Vector2(1, -1);
+                if (Keyboard.current.qKey.isPressed) inputDir += new Vector2(-1, 1);
+                if (Keyboard.current.eKey.isPressed) inputDir += new Vector2(1, 1);
+                if (Keyboard.current.zKey.isPressed) inputDir += new Vector2(-1, -1);
+                if (Keyboard.current.cKey.isPressed) inputDir += new Vector2(1, -1);
+            }
+            else 
+            {
+                // right hand keys: YUIHKBNM
+                if (Keyboard.current.uKey.isPressed) inputDir.y += 1;
+                if (Keyboard.current.nKey.isPressed) inputDir.y -= 1;
+                if (Keyboard.current.kKey.isPressed) inputDir.x += 1;
+                if (Keyboard.current.hKey.isPressed) inputDir.x -= 1;
+
+                if (Keyboard.current.yKey.isPressed) inputDir += new Vector2(-1, 1);
+                if (Keyboard.current.iKey.isPressed) inputDir += new Vector2(1, 1);
+                if (Keyboard.current.bKey.isPressed) inputDir += new Vector2(-1, -1);
+                if (Keyboard.current.mKey.isPressed) inputDir += new Vector2(1, -1);
+            }
+        }
+
+        // joystick based on hand side
+        if (Gamepad.current != null)
+        {
+            var joystick = handSide == HandSide.Left ? Gamepad.current.leftStick : Gamepad.current.rightStick;
+            Vector2 joystickInput = joystick.ReadValue();
+            inputDir += joystickInput;
+        }
 
         if (inputDir.sqrMagnitude > 0.1f)
         {
+            // angle of input direction (0° = right, 90° = up)
             float angle = Mathf.Atan2(inputDir.x, inputDir.y) * Mathf.Rad2Deg;
             if (angle < 0) angle += 360f;
 
             float anglePerItem = 360f / itemNum;
             int index = Mathf.RoundToInt(angle / anglePerItem) % itemNum;
 
-            Debug.Log($"InputDir: {inputDir}, Angle: {angle:F1}°, Index: {index}");
+            Debug.Log($"[{handSide}] InputDir: {inputDir}, Angle: {angle:F1}°, Index: {index}");
 
             if (index != selectedIndex)
             {
@@ -180,7 +243,7 @@ public class RadialSelection : MonoBehaviour
 
     void ConfirmSelection(int index)
     {
-        Debug.Log($"Animation picked! {index}");
+        Debug.Log($"[{handSide}] Element picked! {index}");
     }
 
 }
