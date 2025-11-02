@@ -123,6 +123,63 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &192356425
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 192356427}
+  - component: {fileID: 192356426}
+  m_Layer: 0
+  m_Name: AnimController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &192356426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 192356425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4c9bc724287c454b984ef05bc872796, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  smplxModel: {fileID: 1225084080}
+  bestAnimations:
+  - {fileID: 4900000, guid: 9025139e37238f84d8c0659c27ef5a69, type: 3}
+  - {fileID: 4900000, guid: 631fc6455a959624892c0657c2448a07, type: 3}
+  - {fileID: 4900000, guid: 3a40c17b67714f34791b6ece3c349c1f, type: 3}
+  - {fileID: 4900000, guid: 98af99c683dc7654986da7e946e4698b, type: 3}
+  - {fileID: 4900000, guid: d0556da74ebe83b48bf0e9e1e96f48d0, type: 3}
+  - {fileID: 4900000, guid: e6982258a2095b44da10251085e57d27, type: 3}
+  - {fileID: 4900000, guid: e0362f853bce3054e913bf83cbe7b9a8, type: 3}
+  - {fileID: 4900000, guid: 82c2181aa5fbdc34381460b860f7b415, type: 3}
+  initialPosition: {x: 0, y: 0, z: 0}
+  initialRotation: {x: 0, y: 0, z: 0, w: 1}
+  resetPositionOnChange: 1
+--- !u!4 &192356427
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 192356425}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.028058562, y: 1.8445629, z: -3.728483}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &318748381
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -620,13 +677,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   handSide: 1
+  animationController: {fileID: 0}
   radialPrefab: {fileID: 9142898801872852239, guid: 4b35f7f8d8334f54e997a15d0e9f5605,
     type: 3}
   radialPartCanvas: {fileID: 976012270}
-  spacing: 10
   highlightColor: {r: 0.47843137, g: 0.43357652, b: 0.13333334, a: 1}
   normalColor: {r: 0.98159295, g: 1, b: 0.53333336, a: 1}
-  font: {fileID: 0}
+  font: {fileID: 11400000, guid: 5e486b94d9779ec418a19436f35dcc72, type: 2}
 --- !u!4 &1114938578
 Transform:
   m_ObjectHideFlags: 0
@@ -827,13 +884,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   handSide: 0
+  animationController: {fileID: 192356426}
   radialPrefab: {fileID: 9142898801872852239, guid: 4b35f7f8d8334f54e997a15d0e9f5605,
     type: 3}
   radialPartCanvas: {fileID: 2115110885}
-  spacing: 10
   highlightColor: {r: 0.133, g: 0.341, b: 0.478, a: 1}
   normalColor: {r: 0.53333336, g: 0.8117647, b: 1, a: 1}
-  font: {fileID: 0}
+  font: {fileID: 11400000, guid: 5e486b94d9779ec418a19436f35dcc72, type: 2}
 --- !u!4 &1869014174
 Transform:
   m_ObjectHideFlags: 0
@@ -962,3 +1019,4 @@ SceneRoots:
   - {fileID: 747358890}
   - {fileID: 1869014174}
   - {fileID: 1114938578}
+  - {fileID: 192356427}

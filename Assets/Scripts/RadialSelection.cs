@@ -11,15 +11,20 @@ public class RadialSelection : MonoBehaviour
     public enum HandSide { Left, Right }
 
     [Header("Hand Configuration")]
-    public HandSide handSide = HandSide.Left;
+    [SerializeField] private HandSide handSide = HandSide.Left;
 
-    [Header("Objects")]
+    [Header("References")]
+    [SerializeField] private AnimationController animationController;
     public GameObject radialPrefab;
     public Transform radialPartCanvas;
 
     [Header("UI settings")]
     public Color highlightColor = new Color(0.133f, 0.341f, 0.478f); // #22577A
     public Color normalColor = new Color(0.533f, 0.812f, 1f);
+    public Color shadowColor = new Color(0.133f, 0.341f, 0.478f, 0.5f); // Shadow/aura color
+
+    [Header("Highlight Settings")]
+    public float highlightScaleMultiplier = 1.2f;
 
     [Header("Text Settings")]
     public TMP_FontAsset font;
@@ -244,6 +249,22 @@ public class RadialSelection : MonoBehaviour
     void ConfirmSelection(int index)
     {
         Debug.Log($"[{handSide}] Element picked! {index}");
+
+        if (handSide == HandSide.Left)
+        {
+            if (animationController != null)
+            {
+                animationController.SelectAnimation(index);
+            }
+            else
+            {
+                Debug.LogWarning("[Left] AnimationController reference is missing!");
+            }
+        }
+        else
+        {
+            Debug.Log($"[Right] SelectTexture called with index: {index} (not yet implemented)");
+        }
     }
 
 }
