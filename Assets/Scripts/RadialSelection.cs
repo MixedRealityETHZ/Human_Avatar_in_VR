@@ -15,6 +15,7 @@ public class RadialSelection : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private AnimationController animationController;
+    [SerializeField] private MonoBehaviour textureController; // (TextureController when implemented)
     public GameObject radialPrefab;
     public Transform radialPartCanvas;
 
@@ -34,12 +35,11 @@ public class RadialSelection : MonoBehaviour
     private List<GameObject> spawnedItems = new List<GameObject>();
     private List<GameObject> spawnedTexts = new List<GameObject>();
 
-    // UI configuration: make public to edit
-    private float spacing = 10;
+    // UI configuration
+    private float spacing = 1;
     private float textRadiusRatio = 0.8f;
     private float fontSize = 24f;
-    private Color textColor = Color.black;
-
+    private Color textColor = Color.white;
 
     void Start()
     {
@@ -139,7 +139,7 @@ public class RadialSelection : MonoBehaviour
             textObj.transform.SetParent(radialPartCanvas, false);
 
             TextMeshProUGUI textComponent = textObj.AddComponent<TextMeshProUGUI>();
-            textComponent.text = i.ToString();
+            textComponent.text = (i+1).ToString();
             textComponent.fontSize = fontSize;
             textComponent.color = textColor;
             textComponent.alignment = TextAlignmentOptions.Center;
@@ -238,10 +238,47 @@ public class RadialSelection : MonoBehaviour
     {
         if (itemNum == 0) return;
 
+        RectTransform canvasRect = radialPartCanvas.GetComponent<RectTransform>();
+        float canvasRadius = canvasRect.rect.height / 2f;
+
         for (int i = 0; i < itemNum; i++)
         {
-            Image img = spawnedItems[i].GetComponent<Image>();
-            img.color = (i == index && index != -1) ? highlightColor : normalColor;
+            GameObject item = spawnedItems[i];
+            Image img = item.GetComponent<Image>();
+
+            bool isHighlighted = (i == index && index != -1);
+
+            img.color = isHighlighted ? highlightColor : normalColor;
+
+            float targetScale = isHighlighted ? highlightScaleMultiplier : 1f;
+            item.transform.localScale = Vector3.one * targetScale;
+
+            if (i < spawnedTexts.Count)
+            {
+                GameObject textObj = spawnedTexts[i];
+                RectTransform textRect = textObj.GetComponent<RectTransform>();
+
+                float centerAngle = i * 360f / itemNum;
+                float angleRad = centerAngle * Mathf.Deg2Rad;
+
+                float baseTextRadius = canvasRadius * textRadiusRatio;
+                float radiusOffset = isHighlighted ? (canvasRadius * (highlightScaleMultiplier - 1f) * 0.9f) : 0f;
+                float finalTextRadius = baseTextRadius + radiusOffset;
+
+                Vector2 textPos = new Vector2(
+                    Mathf.Sin(angleRad) * finalTextRadius,
+                    Mathf.Cos(angleRad) * finalTextRadius
+                );
+
+                textRect.anchoredPosition = textPos;
+
+                TextMeshProUGUI textComponent = textObj.GetComponent<TextMeshProUGUI>();
+                if (textComponent != null)
+                {
+                    float targetFontSize = isHighlighted ? fontSize * highlightScaleMultiplier : fontSize;
+                    textComponent.fontSize = targetFontSize;
+                }
+            }
         }
     }
 
@@ -263,7 +300,16 @@ public class RadialSelection : MonoBehaviour
         }
         else
         {
-            Debug.Log($"[Right] SelectTexture called with index: {index} (not yet implemented)");
+            if (textureController != null)
+            {
+                // when TextureController is implemented, call:
+                // ((TextureController)textureController).SelectTexture(index);
+                Debug.Log($"[Right] SelectTexture called with index: {index} (TextureController found but SelectTexture not yet implemented)");
+            }
+            else
+            {
+                Debug.Log($"[Right] SelectTexture called with index: {index} (TextureController reference is missing)");
+            }
         }
     }
 
