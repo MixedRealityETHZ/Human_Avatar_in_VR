@@ -19,6 +19,13 @@ public class RadialSelection : MonoBehaviour
     public GameObject radialPrefab;
     public Transform radialPartCanvas;
 
+    [Header("Audio")]
+
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip openMenuSound;
+    [SerializeField] private AudioClip selectionChangeSound;
+    [SerializeField] private AudioClip closeMenuSound;
+
     [Header("UI settings")]
     public Color highlightColor = new Color(0.133f, 0.341f, 0.478f); // #22577A
     public Color normalColor = new Color(0.533f, 0.812f, 1f);
@@ -43,6 +50,12 @@ public class RadialSelection : MonoBehaviour
 
     void Start()
     {
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+            audioSource.spatialBlend = 0f;
+        }
     }
 
     void Update()
@@ -78,17 +91,19 @@ public class RadialSelection : MonoBehaviour
         {
             SpawnRadialPart();
             SetMenuVisible(true);
+            PlaySound(openMenuSound);
         }
 
         // hide menu on trigger release
         if (triggerReleased)
         {
+            PlaySound(closeMenuSound);
+            SetMenuVisible(false);
+
             if (selectedIndex != -1)
             {
                 ConfirmSelection(selectedIndex);
             }
-
-            SetMenuVisible(false);
             selectedIndex = -1;
         }
 
@@ -225,6 +240,7 @@ public class RadialSelection : MonoBehaviour
             {
                 HighlightItem(index);
                 selectedIndex = index;
+                PlaySound(selectionChangeSound);
             }
         }
         else if (selectedIndex != -1)
@@ -237,14 +253,21 @@ public class RadialSelection : MonoBehaviour
     void HighlightItem(int index)
     {
         if (itemNum == 0) return;
+        if (spawnedItems == null || spawnedItems.Count == 0) return;
+        if (radialPartCanvas == null) return;
 
         RectTransform canvasRect = radialPartCanvas.GetComponent<RectTransform>();
+        if (canvasRect == null) return;
         float canvasRadius = canvasRect.rect.height / 2f;
 
         for (int i = 0; i < itemNum; i++)
         {
+            // Check if item exists in list
+            if (i >= spawnedItems.Count) continue;
             GameObject item = spawnedItems[i];
+            if (item == null) continue;
             Image img = item.GetComponent<Image>();
+            if (img == null) continue;
 
             bool isHighlighted = (i == index && index != -1);
 
@@ -253,10 +276,12 @@ public class RadialSelection : MonoBehaviour
             float targetScale = isHighlighted ? highlightScaleMultiplier : 1f;
             item.transform.localScale = Vector3.one * targetScale;
 
-            if (i < spawnedTexts.Count)
+            if (spawnedTexts != null && i < spawnedTexts.Count)
             {
                 GameObject textObj = spawnedTexts[i];
+                if (textObj == null) continue;
                 RectTransform textRect = textObj.GetComponent<RectTransform>();
+                if (textRect == null) continue;
 
                 float centerAngle = i * 360f / itemNum;
                 float angleRad = centerAngle * Mathf.Deg2Rad;
@@ -310,6 +335,14 @@ public class RadialSelection : MonoBehaviour
             {
                 Debug.Log($"[Right] SelectTexture called with index: {index} (TextureController reference is missing)");
             }
+        }
+    }
+
+    void PlaySound(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+        {
+            audioSource.PlayOneShot(clip);
         }
     }
 
