@@ -15,6 +15,18 @@ public class HideObjectOnB : MonoBehaviour
     {
         if (targetObject == null) return;
 
+        bool spaceOrEnterPressed = false;
+        if (Keyboard.current != null)
+        {
+            spaceOrEnterPressed = Keyboard.current.spaceKey.isPressed ||
+                                  Keyboard.current.enterKey.isPressed;
+        }
+
+        if (spaceOrEnterPressed)
+        {
+            return;
+        }
+
         bool bPressed = false;
 
         // Check for keyboard B press (new Input System)
