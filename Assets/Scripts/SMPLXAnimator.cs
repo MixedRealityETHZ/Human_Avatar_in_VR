@@ -18,8 +18,17 @@ public class AMASSMotionPlayer : MonoBehaviour
     [Header("Playback Settings")]
     public bool playOnStart = true;
     public bool loop = true;
+
+    public enum PlaybackMode { SpeedMultiplier, TotalDuration }
+    [Tooltip("Control playback using speed multiplier or total duration")]
+    public PlaybackMode playbackMode = PlaybackMode.SpeedMultiplier;
+
     [Range(0.1f, 3f)]
+    [Tooltip("Speed multiplier (only used in SpeedMultiplier mode)")]
     public float speedMultiplier = 1.0f;
+
+    [Tooltip("Total duration in seconds (only used in TotalDuration mode)")]
+    public float totalDuration = 5.0f;
 
     [Header("Animation Options")]
     [Tooltip("Animate hand poses (if available in data)")]
@@ -30,18 +39,24 @@ public class AMASSMotionPlayer : MonoBehaviour
     public bool applyRootRotation = true;
     [Tooltip("Automatically snap model feet to ground plane when animation starts")]
     public bool autoSnapToGround = true;
+    [Tooltip("Use interpolation between frames for smoother animation")]
+    public bool useInterpolation = true;
 
     [Header("Debug")]
-    public bool showDebugInfo = false;
+    public bool showDebugInfo = true;
     public bool showGizmos = false;
 
     private MotionDataParsed motionData;
     private Dictionary<string, Transform> jointMap;
-    private int currentFrame = 0 ;
+    private int currentFrame = 0;
     private float frameTimer = 0f;
     private float frameDuration;
     private bool isPlaying = false;
     private Vector3 initPelvisPosition = Vector3.zero;
+    private float currentFrameTime = 0f; // Continuous time tracking for interpolation
+
+    // Public property to check playing state
+    public bool IsPlaying => isPlaying;
 
     // SMPL-X body joint names with left/right SWAPPED for Unity compatibility
     // Array index matches AMASS data index, but names are swapped left<->right
@@ -142,6 +157,13 @@ public class AMASSMotionPlayer : MonoBehaviour
 
             frameDuration = 1.0f / motionData.fps;
 
+            // Set default totalDuration to original duration if not already set or if it's the default value
+            float originalDuration = motionData.num_frames / motionData.fps;
+            if (totalDuration == 5.0f || totalDuration <= 0f) // Check if it's still at default or invalid
+            {
+                totalDuration = originalDuration;
+            }
+
             // Build joint mapping
             BuildJointMap();
 
@@ -156,7 +178,7 @@ public class AMASSMotionPlayer : MonoBehaviour
             Debug.Log($"=== AMASS Motion Loaded ===");
             Debug.Log($"Frames: {motionData.num_frames}");
             Debug.Log($"FPS: {motionData.fps}");
-            Debug.Log($"Duration: {motionData.num_frames / motionData.fps:F2}s");
+            Debug.Log($"Duration: {originalDuration:F2}s");
             Debug.Log($"Gender: {motionData.gender}");
             Debug.Log($"Body joints found: {foundBodyJoints}/{BODY_JOINT_NAMES.Length}");
             Debug.Log($"Has hand data: {motionData.left_hand_pose != null && motionData.left_hand_pose.Length > 0}");
@@ -278,6 +300,7 @@ public class AMASSMotionPlayer : MonoBehaviour
         isPlaying = true;
         currentFrame = 0;
         frameTimer = 0f;
+        currentFrameTime = 0f;
 
         // Snap to ground if enabled and component is available
         if (autoSnapToGround && smplxComponent != null)
@@ -298,12 +321,14 @@ public class AMASSMotionPlayer : MonoBehaviour
         isPlaying = false;
         currentFrame = 0;
         frameTimer = 0f;
+        currentFrameTime = 0f;
     }
 
     public void SetFrame(int frame)
     {
         if (motionData == null) return;
         currentFrame = Mathf.Clamp(frame, 0, motionData.num_frames - 1);
+        currentFrameTime = currentFrame;
         ApplyFrame(currentFrame);
     }
 
@@ -319,30 +344,92 @@ public class AMASSMotionPlayer : MonoBehaviour
         }
     }
 
+    float GetEffectiveSpeed()
+    {
+        if (playbackMode == PlaybackMode.SpeedMultiplier)
+        {
+            return speedMultiplier;
+        }
+        else // PlaybackMode.TotalDuration
+        {
+            if (motionData == null || totalDuration <= 0.001f)
+                return 1.0f;
+
+            // Calculate original duration
+            float originalDuration = motionData.num_frames / motionData.fps;
+
+            // Calculate speed multiplier to achieve desired total duration
+            // If totalDuration < originalDuration, speed up (multiplier > 1)
+            // If totalDuration > originalDuration, slow down (multiplier < 1)
+            return originalDuration / totalDuration;
+        }
+    }
+
+    public float GetOriginalDuration()
+    {
+        if (motionData == null) return 0f;
+        return motionData.num_frames / motionData.fps;
+    }
+
+    public float GetCurrentDuration()
+    {
+        if (motionData == null) return 0f;
+
+        if (playbackMode == PlaybackMode.SpeedMultiplier)
+        {
+            return GetOriginalDuration() / speedMultiplier;
+        }
+        else
+        {
+            return totalDuration;
+        }
+    }
+
     void Update()
     {
         if (!isPlaying || motionData == null) return;
 
-        frameTimer += Time.deltaTime * speedMultiplier;
+        // Calculate effective speed based on playback mode
+        float effectiveSpeed = GetEffectiveSpeed();
 
-        if (frameTimer >= frameDuration)
+        // Advance continuous time
+        currentFrameTime += Time.deltaTime * effectiveSpeed * motionData.fps;
+
+        // Handle looping
+        if (currentFrameTime >= motionData.num_frames)
         {
-            frameTimer -= frameDuration;
-            currentFrame++;
-
-            if (currentFrame >= motionData.num_frames)
+            if (loop)
             {
-                if (loop)
-                {
-                    currentFrame = 0;
-                }
-                else
-                {
-                    Stop();
-                    return;
-                }
+                currentFrameTime = currentFrameTime % motionData.num_frames;
             }
+            else
+            {
+                currentFrameTime = motionData.num_frames - 1;
+                Stop();
+                return;
+            }
+        }
 
+        // Calculate current and next frame indices
+        currentFrame = Mathf.FloorToInt(currentFrameTime);
+        int nextFrame = currentFrame + 1;
+
+        // Handle edge case for last frame
+        if (nextFrame >= motionData.num_frames)
+        {
+            nextFrame = loop ? 0 : currentFrame;
+        }
+
+        // Calculate interpolation factor
+        float t = currentFrameTime - currentFrame;
+
+        // Apply frame with or without interpolation
+        if (useInterpolation && nextFrame != currentFrame)
+        {
+            ApplyFrameInterpolated(currentFrame, nextFrame, t);
+        }
+        else
+        {
             ApplyFrame(currentFrame);
         }
     }
@@ -396,6 +483,72 @@ public class AMASSMotionPlayer : MonoBehaviour
         }
     }
 
+    void ApplyFrameInterpolated(int frame1, int frame2, float t)
+    {
+        if (frame1 < 0 || frame1 >= motionData.num_frames) return;
+        if (frame2 < 0 || frame2 >= motionData.num_frames) return;
+
+        // Interpolate global orientation (root rotation)
+        if (applyRootRotation && motionData.global_orient != null &&
+            frame1 < motionData.global_orient.Length && frame2 < motionData.global_orient.Length)
+        {
+            Vector3 globalAxisAngle1 = new Vector3(
+                motionData.global_orient[frame1][0],
+                motionData.global_orient[frame1][1],
+                motionData.global_orient[frame1][2]
+            );
+
+            Vector3 globalAxisAngle2 = new Vector3(
+                motionData.global_orient[frame2][0],
+                motionData.global_orient[frame2][1],
+                motionData.global_orient[frame2][2]
+            );
+
+            Quaternion globalRotation1 = GlobalOrientationToQuaternion(globalAxisAngle1);
+            Quaternion globalRotation2 = GlobalOrientationToQuaternion(globalAxisAngle2);
+            Quaternion interpolatedRotation = Quaternion.Slerp(globalRotation1, globalRotation2, t);
+
+            // Apply to pelvis
+            if (jointMap.ContainsKey("pelvis") && jointMap["pelvis"] != null)
+            {
+                jointMap["pelvis"].localRotation = interpolatedRotation;
+            }
+        }
+
+        // Interpolate root translation (global position)
+        if (applyTranslation && motionData.trans != null &&
+            frame1 < motionData.trans.Length && frame2 < motionData.trans.Length)
+        {
+            Vector3 translation1 = new Vector3(
+                -(motionData.trans[frame1][0] - motionData.trans[0][0]),
+                (motionData.trans[frame1][1] - motionData.trans[0][1]),
+                (motionData.trans[frame1][2] - motionData.trans[0][2])
+            );
+
+            Vector3 translation2 = new Vector3(
+                -(motionData.trans[frame2][0] - motionData.trans[0][0]),
+                (motionData.trans[frame2][1] - motionData.trans[0][1]),
+                (motionData.trans[frame2][2] - motionData.trans[0][2])
+            );
+
+            Quaternion coordinateCorrection = Quaternion.Euler(-90f, 180f, 0f);
+            Vector3 transformedTranslation1 = coordinateCorrection * translation1;
+            Vector3 transformedTranslation2 = coordinateCorrection * translation2;
+            Vector3 interpolatedTranslation = Vector3.Lerp(transformedTranslation1, transformedTranslation2, t);
+
+            jointMap["pelvis"].localPosition = initPelvisPosition + interpolatedTranslation;
+        }
+
+        // Apply body pose with interpolation (21 joints, excluding root)
+        ApplyBodyPoseInterpolated(frame1, frame2, t);
+
+        // Apply hand poses with interpolation if available and enabled
+        if (animateHands)
+        {
+            ApplyHandPosesInterpolated(frame1, frame2, t);
+        }
+    }
+
     void ApplyBodyPose(int frameIndex)
     {
         if (motionData.body_pose == null || frameIndex >= motionData.body_pose.Length)
@@ -422,6 +575,43 @@ public class AMASSMotionPlayer : MonoBehaviour
 
             Quaternion rotation = AxisAngleToQuaternion(axisAngle);
             jointMap[jointName].localRotation = rotation;
+        }
+    }
+
+    void ApplyBodyPoseInterpolated(int frame1, int frame2, float t)
+    {
+        if (motionData.body_pose == null || frame1 >= motionData.body_pose.Length || frame2 >= motionData.body_pose.Length)
+            return;
+
+        // Body pose has 63 values (21 joints x 3) for joints 1-21
+        // Joint 0 (pelvis) rotation is handled by global_orient
+        for (int i = 1; i < BODY_JOINT_NAMES.Length; i++)
+        {
+            string jointName = BODY_JOINT_NAMES[i];
+            if (!jointMap.ContainsKey(jointName) || jointMap[jointName] == null)
+                continue;
+
+            int poseIndex = (i - 1) * 3;
+            if (poseIndex + 2 >= motionData.body_pose[frame1].Length || poseIndex + 2 >= motionData.body_pose[frame2].Length)
+                continue;
+
+            Vector3 axisAngle1 = new Vector3(
+                motionData.body_pose[frame1][poseIndex],
+                motionData.body_pose[frame1][poseIndex + 1],
+                motionData.body_pose[frame1][poseIndex + 2]
+            );
+
+            Vector3 axisAngle2 = new Vector3(
+                motionData.body_pose[frame2][poseIndex],
+                motionData.body_pose[frame2][poseIndex + 1],
+                motionData.body_pose[frame2][poseIndex + 2]
+            );
+
+            Quaternion rotation1 = AxisAngleToQuaternion(axisAngle1);
+            Quaternion rotation2 = AxisAngleToQuaternion(axisAngle2);
+            Quaternion interpolatedRotation = Quaternion.Slerp(rotation1, rotation2, t);
+
+            jointMap[jointName].localRotation = interpolatedRotation;
         }
     }
 
@@ -475,6 +665,78 @@ public class AMASSMotionPlayer : MonoBehaviour
 
                 Quaternion rotation = AxisAngleToQuaternion(axisAngle);
                 jointMap[jointName].localRotation = rotation;
+            }
+        }
+    }
+
+    void ApplyHandPosesInterpolated(int frame1, int frame2, float t)
+    {
+        float[][] leftHandData = motionData.left_hand_pose;
+        float[][] rightHandData = motionData.right_hand_pose;
+
+        // Left hand - interpolate 45 parameters for 15 finger joints
+        if (leftHandData != null && frame1 < leftHandData.Length && frame2 < leftHandData.Length)
+        {
+            for (int i = 0; i < LEFT_HAND_JOINT_NAMES.Length && i < 15; i++)
+            {
+                string jointName = LEFT_HAND_JOINT_NAMES[i];
+                if (!jointMap.ContainsKey(jointName) || jointMap[jointName] == null)
+                    continue;
+
+                int poseIndex = i * 3;
+                if (poseIndex + 2 >= leftHandData[frame1].Length || poseIndex + 2 >= leftHandData[frame2].Length)
+                    continue;
+
+                Vector3 axisAngle1 = new Vector3(
+                    leftHandData[frame1][poseIndex],
+                    leftHandData[frame1][poseIndex + 1],
+                    leftHandData[frame1][poseIndex + 2]
+                );
+
+                Vector3 axisAngle2 = new Vector3(
+                    leftHandData[frame2][poseIndex],
+                    leftHandData[frame2][poseIndex + 1],
+                    leftHandData[frame2][poseIndex + 2]
+                );
+
+                Quaternion rotation1 = AxisAngleToQuaternion(axisAngle1);
+                Quaternion rotation2 = AxisAngleToQuaternion(axisAngle2);
+                Quaternion interpolatedRotation = Quaternion.Slerp(rotation1, rotation2, t);
+
+                jointMap[jointName].localRotation = interpolatedRotation;
+            }
+        }
+
+        // Right hand - interpolate 45 parameters for 15 finger joints
+        if (rightHandData != null && frame1 < rightHandData.Length && frame2 < rightHandData.Length)
+        {
+            for (int i = 0; i < RIGHT_HAND_JOINT_NAMES.Length && i < 15; i++)
+            {
+                string jointName = RIGHT_HAND_JOINT_NAMES[i];
+                if (!jointMap.ContainsKey(jointName) || jointMap[jointName] == null)
+                    continue;
+
+                int poseIndex = i * 3;
+                if (poseIndex + 2 >= rightHandData[frame1].Length || poseIndex + 2 >= rightHandData[frame2].Length)
+                    continue;
+
+                Vector3 axisAngle1 = new Vector3(
+                    rightHandData[frame1][poseIndex],
+                    rightHandData[frame1][poseIndex + 1],
+                    rightHandData[frame1][poseIndex + 2]
+                );
+
+                Vector3 axisAngle2 = new Vector3(
+                    rightHandData[frame2][poseIndex],
+                    rightHandData[frame2][poseIndex + 1],
+                    rightHandData[frame2][poseIndex + 2]
+                );
+
+                Quaternion rotation1 = AxisAngleToQuaternion(axisAngle1);
+                Quaternion rotation2 = AxisAngleToQuaternion(axisAngle2);
+                Quaternion interpolatedRotation = Quaternion.Slerp(rotation1, rotation2, t);
+
+                jointMap[jointName].localRotation = interpolatedRotation;
             }
         }
     }
@@ -534,13 +796,32 @@ public class AMASSMotionPlayer : MonoBehaviour
     {
         if (!showDebugInfo || motionData == null) return;
 
-        GUILayout.BeginArea(new Rect(10, 10, 350, 200));
-        GUILayout.Box("AMASS Motion Player", GUILayout.Width(340));
+        GUILayout.BeginArea(new Rect(10, 10, 380, 260));
+        GUILayout.Box("AMASS Motion Player", GUILayout.Width(370));
 
-        GUILayout.Label($"Frame: {currentFrame + 1} / {motionData.num_frames}");
-        GUILayout.Label($"Time: {(currentFrame / motionData.fps):F2}s / {(motionData.num_frames / motionData.fps):F2}s");
-        GUILayout.Label($"FPS: {motionData.fps} | Speed: {speedMultiplier}x");
+        // Display timing information
+        float currentTime = currentFrameTime / motionData.fps;
+        float totalTime = GetCurrentDuration();
+        float originalDuration = GetOriginalDuration();
+
+        GUILayout.Label($"Frame: {currentFrameTime:F2} / {motionData.num_frames}");
+        GUILayout.Label($"Time: {currentTime:F2}s / {totalTime:F2}s");
+
+        // Show playback mode info
+        if (playbackMode == PlaybackMode.SpeedMultiplier)
+        {
+            GUILayout.Label($"Mode: Speed Multiplier ({speedMultiplier:F2}x)");
+            GUILayout.Label($"Original Duration: {originalDuration:F2}s");
+        }
+        else
+        {
+            float effectiveSpeed = GetEffectiveSpeed();
+            GUILayout.Label($"Mode: Total Duration ({totalDuration:F2}s)");
+            GUILayout.Label($"Speed: {effectiveSpeed:F2}x | Original: {originalDuration:F2}s");
+        }
+
         GUILayout.Label($"Status: {(isPlaying ? "Playing" : "Paused")}");
+        GUILayout.Label($"Interpolation: {(useInterpolation ? "ON" : "OFF")}");
 
         GUILayout.BeginHorizontal();
         if (GUILayout.Button(isPlaying ? "Pause" : "Play", GUILayout.Width(80)))
@@ -562,10 +843,21 @@ public class AMASSMotionPlayer : MonoBehaviour
 
         // Frame slider
         GUILayout.Label("Scrub Frame:");
-        float newFrame = GUILayout.HorizontalSlider(currentFrame, 0, motionData.num_frames - 1, GUILayout.Width(330));
-        if ((int)newFrame != currentFrame)
+        float newFrameTime = GUILayout.HorizontalSlider(currentFrameTime, 0, motionData.num_frames - 1, GUILayout.Width(360));
+        if (Mathf.Abs(newFrameTime - currentFrameTime) > 0.01f)
         {
-            SetFrame((int)newFrame);
+            currentFrameTime = newFrameTime;
+            currentFrame = Mathf.FloorToInt(currentFrameTime);
+            if (useInterpolation)
+            {
+                int nextFrame = Mathf.Min(currentFrame + 1, motionData.num_frames - 1);
+                float t = currentFrameTime - currentFrame;
+                ApplyFrameInterpolated(currentFrame, nextFrame, t);
+            }
+            else
+            {
+                ApplyFrame(currentFrame);
+            }
         }
 
         GUILayout.EndArea();
