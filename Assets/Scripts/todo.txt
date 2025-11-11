@@ -1,4 +1,3 @@
-- new music for selection menu
 - find game assets
 - create game logic
 - add 1 song level
@@ -17,3 +16,4 @@ when animations and textures available
 
 DONE
 - add sandbox option to selection menu
+- new music for selection menu
