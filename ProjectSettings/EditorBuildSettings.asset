@@ -8,9 +8,15 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/TestScene1010.unity
     guid: a8fc3d25df21d1e40ab238effa40c2d8
+  - enabled: 1
+    path: Assets/Scenes/StartMenu.unity
+    guid: 5666ccf39c541454993411010a51794a
+  - enabled: 1
+    path: Assets/Scenes/SelectionMenu.unity
+    guid: 88e2964df7d9d7d4aaa207271da866b1
   m_configObjects:
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 6c0d0aea67354764fb0fc977f4f6a405,
       type: 2}
