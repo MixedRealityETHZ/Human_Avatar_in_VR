@@ -1,0 +1,19 @@
+- new music for selection menu
+- find game assets
+- create game logic
+- add 1 song level
+
+- find stage 3d element
+- create stage scene
+- find 2 more songs
+- create 2 more levels
+
+- add smplx model with standing animation
+- create camera movement choreography
+
+when animations and textures available
+- create character choreography
+
+
+DONE
+- add sandbox option to selection menu

@@ -109,7 +109,9 @@ public class RadialSelection : MonoBehaviour
 
         // only allow selection when menu is open
         if (radialPartCanvas.gameObject.activeSelf)
+        {
             HandleSelection();
+        }
     }
 
     void SetMenuVisible(bool visible)

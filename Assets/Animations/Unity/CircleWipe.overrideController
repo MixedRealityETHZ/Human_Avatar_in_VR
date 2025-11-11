@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: CircleWipe
+  m_Controller: {fileID: 9100000, guid: cde9d103bfd95ed439b99190f1b1ef8c, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 645edddfed9a04546967894739da63f9, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e7ef6266bbe5d28479f12af63e14dce3, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 1b06319946e6fcd40a807dc867ab8217, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b36ea61774de83a4b906eea8402316a7, type: 2}
