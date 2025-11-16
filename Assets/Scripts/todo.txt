@@ -1,19 +1,43 @@
-- find game assets
-- create game logic
-- add 1 song level
-
-- find stage 3d element
-- create stage scene
-- find 2 more songs
+Generic
+- add game UI (score, song name, difficulty)
+- add UI feedback (good, perfect, miss)
+- add start/end level animations (3,2,1 countdown / done!)
+- create difficulty selection menu
+- find 2 more songs (night of fire? / stop your self control?)
 - create 2 more levels
 
-- add smplx model with standing animation
-- create camera movement choreography
+Stage 1 / MySweetBanana
+- create midi easy difficulty (follow the https://www.youtube.com/watch?v=z9dK0xlKMS4 pattern?)
+- connect MySweetBanana to selection menu
+- create 3d environment for MySweetBanana
+- create camera movement choreography for MySweetBanana
+- create character choreography for MySweetBanana (when animations and textures available)
+- create easy mode for MySweetBanana and add it to the menu (only clone scene after everything else is done)
 
-when animations and textures available
-- create character choreography
+Stage 2
+- choose song for Stage 2
+- create midi normal / easy difficulty for Stage 2
+- connect Stage 2 to selection menu
+- create 3d environment for Stage 2
+- create camera movement choreography for Stage 2
+- create character choreography for Stage 2 (when animations and textures available)
+- create easy / normal mode for Stage 2 and add it to the menu (only clone scene after everything else is done)
+
+Stage 3
+- choose song for Stage 3
+- create midi normal / easy difficulty for Stage 3
+- connect Stage 3 to selection menu
+- create 3d environment for Stage 3
+- create camera movement choreography for Stage 3
+- create character choreography for Stage 3 (when animations and textures available)
+- create easy / normal mode for Stage 3 and add it to the menu (only clone scene after everything else is done)
 
 
 DONE
 - add sandbox option to selection menu
 - new music for selection menu
+- create game logic
+- add 1 song level
+- add smplx model with standing animation
+- find stage 3d element
+- find game assets
