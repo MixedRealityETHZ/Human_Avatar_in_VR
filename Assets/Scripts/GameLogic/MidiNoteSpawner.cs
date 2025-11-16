@@ -386,7 +386,7 @@ public class MidiNoteSpawner : MonoBehaviour
 /// <summary>
 /// Component to store MIDI note data on GameObjects
 /// </summary>
-public class NoteData : MonoBehaviour
+public partial class NoteData : MonoBehaviour
 {
     public MidiNote midiNote;
     public bool isLongNote;

@@ -1,6 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+
 
 public class NoteMovementController : MonoBehaviour
 {
@@ -69,7 +71,7 @@ public class NoteMovementController : MonoBehaviour
         // Validate references
         if (notesParentContainer == null)
         {
-            Debug.LogError("Notes Parent Container not assigned!");
+            //Debug.LogError("Notes Parent Container not assigned!");
             return;
         }
 
@@ -90,12 +92,12 @@ public class NoteMovementController : MonoBehaviour
     /// </summary>
     IEnumerator Initialize()
     {
-        Debug.Log($"Parent container '{notesParentContainer.name}' ready for movement");
+        //Debug.Log($"Parent container '{notesParentContainer.name}' ready for movement");
 
         // Wait before starting the audio sequence
         if (startDelay > 0)
         {
-            Debug.Log($"Waiting {startDelay} seconds before starting audio...");
+            //Debug.Log($"Waiting {startDelay} seconds before starting audio...");
             yield return new WaitForSeconds(startDelay);
         }
 
@@ -116,8 +118,8 @@ public class NoteMovementController : MonoBehaviour
             // Debug movement (can be disabled in production)
             if (Time.frameCount % 60 == 0) // Log every 60 frames (~1 second)
             {
-                Debug.Log($"[Movement] IsPlaying: {isPlaying}, Speed: {movementSpeed:F2} units/sec, " +
-                         $"GameTime: {gameTime:F2}s, Container Y: {GetNoteContainerOffset():F2}");
+                //Debug.Log($"[Movement] IsPlaying: {isPlaying}, Speed: {movementSpeed:F2} units/sec, " +
+                         //$"GameTime: {gameTime:F2}s, Container Y: {GetNoteContainerOffset():F2}");
             }
         }
     }
@@ -141,10 +143,10 @@ public class NoteMovementController : MonoBehaviour
         // noteDirection = -1: notes spawn below (negative Y), move up (positive speed)
         movementSpeed = -unitsPerSecond * noteDirection;
 
-        Debug.Log($"[Movement] Speed calculated: {movementSpeed:F2} units/second");
-        Debug.Log($"[Movement] BPM: {bpm}, Distance Unit: {distanceUnit}, Direction: {noteDirection}");
-        Debug.Log($"[Movement] At {bpm} BPM, one beat takes {60f / bpm:F3} seconds");
-        Debug.Log($"[Movement] In 60 seconds, {Mathf.Abs(movementSpeed * 60f / distanceUnit):F2} beats will pass through hit window");
+        //Debug.Log($"[Movement] Speed calculated: {movementSpeed:F2} units/second");
+        //Debug.Log($"[Movement] BPM: {bpm}, Distance Unit: {distanceUnit}, Direction: {noteDirection}");
+        //Debug.Log($"[Movement] At {bpm} BPM, one beat takes {60f / bpm:F3} seconds");
+        //Debug.Log($"[Movement] In 60 seconds, {Mathf.Abs(movementSpeed * 60f / distanceUnit):F2} beats will pass through hit window");
     }
 
     /// <summary>
@@ -155,7 +157,7 @@ public class NoteMovementController : MonoBehaviour
     {
         if (notesParentContainer == null)
         {
-            Debug.LogWarning("[Movement] Parent container is null!");
+            //Debug.LogWarning("[Movement] Parent container is null!");
             return;
         }
 
@@ -178,7 +180,7 @@ public class NoteMovementController : MonoBehaviour
         if (startingAudio != null)
         {
             currentPhase = GamePhase.StartingAudio;
-            Debug.Log("Starting Phase: Starting Audio");
+            //Debug.Log("Starting Phase: Starting Audio");
 
             audioSource.clip = startingAudio;
             audioSource.Play();
@@ -192,7 +194,7 @@ public class NoteMovementController : MonoBehaviour
         if (mainSongAudio != null)
         {
             currentPhase = GamePhase.MainSong;
-            Debug.Log("Starting Phase: Main Song");
+            //Debug.Log("Starting Phase: Main Song");
 
             audioSource.clip = mainSongAudio;
             audioSource.Play();
@@ -202,7 +204,7 @@ public class NoteMovementController : MonoBehaviour
             if (beatsBeforeStart > 0)
             {
                 float waitTime = (beatsBeforeStart / bpm) * 60f; // Convert beats to seconds
-                Debug.Log($"Waiting {beatsBeforeStart} beats ({waitTime:F3} seconds) before starting note movement");
+                //Debug.Log($"Waiting {beatsBeforeStart} beats ({waitTime:F3} seconds) before starting note movement");
                 yield return new WaitForSeconds(waitTime);
             }
 
@@ -219,7 +221,7 @@ public class NoteMovementController : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("Main song audio not assigned! Starting movement anyway.");
+            //Debug.LogWarning("Main song audio not assigned! Starting movement anyway.");
             currentPhase = GamePhase.MainSong;
             isPlaying = true;
             OnMainSongBegin?.Invoke();
@@ -229,7 +231,7 @@ public class NoteMovementController : MonoBehaviour
         if (endingAudio != null)
         {
             currentPhase = GamePhase.EndingAudio;
-            Debug.Log("Starting Phase: Ending Audio");
+            //Debug.Log("Starting Phase: Ending Audio");
 
             audioSource.clip = endingAudio;
             audioSource.Play();
@@ -240,7 +242,7 @@ public class NoteMovementController : MonoBehaviour
 
         // Phase 4: Finished
         currentPhase = GamePhase.Finished;
-        Debug.Log("Song Complete!");
+        //Debug.Log("Song Complete!");
 
         OnSongComplete?.Invoke();
         FinishScene();
@@ -252,7 +254,7 @@ public class NoteMovementController : MonoBehaviour
     /// </summary>
     void FinishScene()
     {
-        Debug.Log("FinishScene called - Song has ended");
+        //Debug.Log("FinishScene called - Song has ended");
     }
 
     /// <summary>
@@ -273,7 +275,7 @@ public class NoteMovementController : MonoBehaviour
         {
             isPlaying = false;
             audioSource.Pause();
-            Debug.Log("Game paused");
+            //Debug.Log("Game paused");
         }
     }
 
@@ -286,7 +288,7 @@ public class NoteMovementController : MonoBehaviour
         {
             isPlaying = true;
             audioSource.UnPause();
-            Debug.Log("Game resumed");
+            //Debug.Log("Game resumed");
         }
     }
 
@@ -307,7 +309,7 @@ public class NoteMovementController : MonoBehaviour
         }
 
         StartCoroutine(GameSequence());
-        Debug.Log("Game restarted");
+        //Debug.Log("Game restarted");
     }
 
     /// <summary>
