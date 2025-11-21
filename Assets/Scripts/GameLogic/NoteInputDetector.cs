@@ -74,115 +74,70 @@ public class NoteInputDetector : MonoBehaviour
 
     void Update()
     {
-        // Check for right hand input
         bool rightPressed = false;
 
-        // Keyboard input
         if (Keyboard.current != null && Keyboard.current[Key.H].wasPressedThisFrame)
-        {
             rightPressed = true;
-        }
 
-        // VR trigger
         if (Gamepad.current != null && Gamepad.current.rightTrigger.wasPressedThisFrame)
-        {
             rightPressed = true;
-        }
 
         if (rightPressed)
             HandleInput(Hand.Right);
 
         bool leftPressed = false;
 
-        // Keyboard input
         if (Keyboard.current != null && Keyboard.current[Key.F].wasPressedThisFrame)
-        {
             leftPressed = true;
-        }
 
-        // VR trigger
         if (Gamepad.current != null && Gamepad.current.leftTrigger.wasPressedThisFrame)
-        {
             leftPressed = true;
-        }
 
         if (leftPressed)
             HandleInput(Hand.Left);
+            //HandleInput(leftHandNotes, ref leftNoteIndex, Hand.Left);
 
-        // Check for missed notes and long note completions
-        CheckForMissedNotes();
+        CheckMissed(Hand.Right, rightHandNotes, ref rightNoteIndex, rightHandAudio);
+        CheckMissed(Hand.Left, leftHandNotes, ref leftNoteIndex, leftHandAudio);
+
+        //CheckForMissedNotes();
     }
 
-    /// <summary>
-    /// Collect all notes from the containers
-    /// </summary>
     void CollectNotes()
     {
-        Transform rightContainer = notesParentContainer.Find("RightHandNotes");
-        Transform leftContainer = notesParentContainer.Find("LeftHandNotes");
-
-        if (rightContainer != null)
-        {
-            foreach (Transform child in rightContainer)
-            {
-                NoteData noteData = child.GetComponent<NoteData>();
-                if (noteData != null)
-                {
-                    rightHandNotes.Add(noteData);
-
-                    // Count long notes as multiple notes based on their duration
-                    if (noteData.isLongNote)
-                    {
-                        int noteUnits = CalculateLongNoteUnits(noteData);
-                        totalNotes += noteUnits;
-                        noteData.noteWorth = noteUnits;
-                    }
-                    else
-                    {
-                        totalNotes++;
-                        noteData.noteWorth = 1;
-                    }
-                }
-            }
-        }
-
-        if (leftContainer != null)
-        {
-            foreach (Transform child in leftContainer)
-            {
-                NoteData noteData = child.GetComponent<NoteData>();
-                if (noteData != null)
-                {
-                    leftHandNotes.Add(noteData);
-
-                    // Count long notes as multiple notes based on their duration
-                    if (noteData.isLongNote)
-                    {
-                        int noteUnits = CalculateLongNoteUnits(noteData);
-                        totalNotes += noteUnits;
-                        noteData.noteWorth = noteUnits;
-                    }
-                    else
-                    {
-                        totalNotes++;
-                        noteData.noteWorth = 1;
-                    }
-                }
-            }
-        }
+        HandleContainer("RightHandNotes", rightHandNotes);
+        HandleContainer("LeftHandNotes", leftHandNotes);
 
         if (totalNotes > 0)
-        {
             scorePerPerfectNote = 100000f / totalNotes;
-        }
 
-        Debug.Log($"Collected notes - Right: {rightHandNotes.Count}, Left: {leftHandNotes.Count}, Total: {totalNotes}");
-        Debug.Log($"Score per perfect note: {scorePerPerfectNote:F2}");
-
-        // Subscribe to song complete event
         if (movementController != null)
-        {
             movementController.OnSongComplete += OnSongComplete;
+    }
+
+    void HandleContainer(string name, List<NoteData> targetList)
+    {
+        Transform container = notesParentContainer.Find(name);
+        if (container == null) return;
+
+        foreach (Transform child in container)
+        {
+            NoteData note = child.GetComponent<NoteData>();
+            if (note == null) continue;
+
+            targetList.Add(note);
+
+            if (note.isLongNote)
+            {
+                int units = CalculateLongNoteUnits(note);
+                note.noteWorth = units;
+                totalNotes += units;
+            }
+            else
+            {
+                note.noteWorth = 1;
+                totalNotes++;
+            }
         }
     }
 
@@ -191,7 +146,6 @@ public class NoteInputDetector : MonoBehaviour
     /// </summary>
     int CalculateLongNoteUnits(NoteData noteData)
     {
-        // Get the end note to calculate total length
         Transform endNote = noteData.transform.Find("EndNote");
         if (endNote == null)
             return 1;
@@ -200,18 +154,11 @@ public class NoteInputDetector : MonoBehaviour
         if (endRect == null)
             return 1;
 
-        // Calculate length in units based on the distance between start and end
         float totalLength = Mathf.Abs(endRect.anchoredPosition.y);
-
-        // Divide by distance unit to get number of units (round to nearest)
         int units = Mathf.Max(1, Mathf.RoundToInt(totalLength / (movementController.distanceUnit * 100f)));
 
         return units;
     }
-
-    /// <summary>
-    /// Called when the song is complete
-    /// </summary>
     void OnSongComplete()
     {
         Debug.Log("=== SONG COMPLETE ===");
@@ -220,6 +167,7 @@ public class NoteInputDetector : MonoBehaviour
         Debug.Log($"Notes Hit: {notesHit} / {totalNotes}");
         Debug.Log($"Accuracy: {(currentScore / 1000f):F2}%");
     }
+
 
     /// <summary>
     /// Handle input for a specific hand
@@ -258,7 +206,11 @@ public class NoteInputDetector : MonoBehaviour
         float distanceFromHitWindow = Mathf.Abs(noteWorldY - hitWindowY);
 
         // Evaluate hit quality
-        HitQuality quality = EvaluateHit(distanceFromHitWindow);
+        //HitQuality quality = EvaluateHit(distanceFromHitWindow);
+        HitQuality quality =
+            distanceFromHitWindow <= perfectTolerance ? HitQuality.Perfect :
+            distanceFromHitWindow <= goodTolerance ? HitQuality.Good :
+            HitQuality.Miss;
 
         if (quality == HitQuality.Miss)
         {
@@ -357,158 +309,172 @@ public class NoteInputDetector : MonoBehaviour
     /// </summary>
     void HideStartNote(NoteData note)
     {
-        Debug.Log($"[HideStartNote] Hiding visuals for note {note.name}");
+        Transform startT = note.transform.Find("StartNote");
+        if (startT) startT.gameObject.SetActive(false);
 
-        Transform startVisual = note.transform.Find("StartNote");
-        if (startVisual != null)
-        {
-            Debug.Log("[HideStartNote] Found StartNote child, disabling it");
-            startVisual.gameObject.SetActive(false);
-        }
+        if (note.TryGetComponent(out UnityEngine.UI.Image img))
+            img.enabled = false;
 
-        var image = note.GetComponent<UnityEngine.UI.Image>();
-        if (image != null)
-        {
-            Debug.Log("[HideStartNote] Found Image component, disabling it");
-            image.enabled = false;
-        }
-
-        var spriteRenderer = note.GetComponent<SpriteRenderer>();
-        if (spriteRenderer != null)
-        {
-            Debug.Log("[HideStartNote] Found SpriteRenderer, disabling it");
-            spriteRenderer.enabled = false;
-        }
+        if (note.TryGetComponent(out SpriteRenderer sr))
+            sr.enabled = false;
     }
 
 
     /// <summary>
     /// Check for notes that passed the good tolerance (auto-miss) and long note completions
     /// </summary>
-    void CheckForMissedNotes()
+    void CheckMissed(Hand hand, List<NoteData> notes, ref int index, AudioSource audio)
     {
-        CheckMissedNotesForHand(Hand.Right);
-        CheckMissedNotesForHand(Hand.Left);
-    }
+        // out of notes
+        if (index >= notes.Count) return;
 
-    void CheckMissedNotesForHand(Hand hand)
-    {
-        List<NoteData> notes = hand == Hand.Right ? rightHandNotes : leftHandNotes;
-        int currentIndex = hand == Hand.Right ? rightNoteIndex : leftNoteIndex;
+        NoteData note = notes[index];
 
-        if (currentIndex >= notes.Count)
-            return;
+        // inactive note, skip
+        if (!note.gameObject.activeSelf) return;
 
-        NoteData currentNote = notes[currentIndex];
-
-        if (!currentNote.gameObject.activeSelf)
-            return;
-
-        // If it's a long note with start hit, check if end note reached hit window
-        if (currentNote.isLongNote && currentNote.startHit)
+        // long note finish check
+        if (note.isLongNote && note.startHit)
         {
-            Debug.Log($"[{hand}] Long note check started for {currentNote.name}");
+            float y = GetNoteWorldY(note);
+            float moved = Mathf.Abs(y - note.startHitPosition);
 
-            // Get current Y position of the whole note
-            float currentWholeY = GetNoteWorldY(currentNote);
-
-            // Calculate how much the note has moved since start was hit
-            float distanceMoved = Mathf.Abs(currentWholeY - currentNote.startHitPosition);
-
-            Debug.Log($"[{hand}] startHitPosition: {currentNote.startHitPosition}, currentWholeY: {currentWholeY}, distanceMoved: {distanceMoved}, startEndDistance: {currentNote.startEndDistance}");
-
-            // Disable the note if it has moved by the distance between start and end
-            if (distanceMoved >= currentNote.startEndDistance)
+            if (moved >= note.startEndDistance)
             {
-                Debug.Log($"[{hand}] Long note COMPLETE for {currentNote.name}");
+                note.gameObject.SetActive(false);
+                index++;
 
-                currentNote.gameObject.SetActive(false);
 
-                if (hand == Hand.Right)
-                    rightNoteIndex++;
-                else
-                    leftNoteIndex++;
+                Debug.Log("audio stopping?");
 
-                AudioSource audioToPlay = hand == Hand.Right ? rightHandAudio : leftHandAudio;
-                if (audioToPlay != null)
+                if (audio != null)
                 {
-                    audioToPlay.Stop(); // Stop any currently playing audio
+                    audio.Stop();
+                    Debug.Log("audio stopped");
                 }
-                Debug.Log($"{hand} hand: Long note completed, advancing to next");
-                return;
             }
 
             return;
         }
 
+        // regular miss check
+        float worldY = GetNoteWorldY(note);
+        float signed = worldY - hitWindowY;
 
-        // Check for regular misses (start note or regular notes)
-        float noteWorldY = GetNoteWorldY(currentNote);
-        float distanceSigned = noteWorldY - hitWindowY;
+        // one boolean, no branches
+        bool missed =
+            movementController.noteDirection > 0
+            ? signed < -goodTolerance
+            : signed > goodTolerance;
 
-        bool missedNote = false;
+        if (!missed) return;
 
-        if (movementController.noteDirection > 0)
-        {
-            // Notes moving downward
-            missedNote = distanceSigned < -goodTolerance;
-        }
-        else
-        {
-            // Notes moving upward
-            missedNote = distanceSigned > goodTolerance;
-        }
+        UpdateScore(0, HitQuality.Miss, note.noteWorth);
+        note.gameObject.SetActive(false);
 
-        if (missedNote)
-        {
-            UpdateScore(0, HitQuality.Miss, currentNote.noteWorth);
-            currentNote.gameObject.SetActive(false);
+        feedbackManager.Click(2, hand == Hand.Right);
 
-            Debug.Log($"{hand} hand: AUTO-MISS (passed window) - Score: {currentScore:F2}, Combo: {currentCombo}");
-
-            if (hand == Hand.Right)
-                rightNoteIndex++;
-            else
-                leftNoteIndex++;
-        }
+        index++;
     }
 
-    /// <summary>
-    /// Get the world Y position of a note
-    /// </summary>
+
+
+
+    //void CheckForMissedNotes()
+    //{
+    //    CheckMissedNotesForHand(Hand.Right);
+    //    CheckMissedNotesForHand(Hand.Left);
+    //}
+
+    //void CheckMissedNotesForHand(Hand hand)
+    //{
+    //    List<NoteData> notes = hand == Hand.Right ? rightHandNotes : leftHandNotes;
+    //    int currentIndex = hand == Hand.Right ? rightNoteIndex : leftNoteIndex;
+
+    //    if (currentIndex >= notes.Count)
+    //        return;
+
+    //    NoteData currentNote = notes[currentIndex];
+
+    //    if (!currentNote.gameObject.activeSelf)
+    //        return;
+
+    //    // If it's a long note with start hit, check if end note reached hit window
+    //    if (currentNote.isLongNote && currentNote.startHit)
+    //    {
+    //        // Debug.Log($"[{hand}] Long note check started for {currentNote.name}");
+
+    //        float currentWholeY = GetNoteWorldY(currentNote);
+    //        float distanceMoved = Mathf.Abs(currentWholeY - currentNote.startHitPosition);
+
+    //        // Debug.Log($"[{hand}] startHitPosition: {currentNote.startHitPosition}, currentWholeY: {currentWholeY}, distanceMoved: {distanceMoved}, startEndDistance: {currentNote.startEndDistance}");
+
+    //        if (distanceMoved >= currentNote.startEndDistance)
+    //        {
+    //            // Debug.Log($"[{hand}] Long note COMPLETE for {currentNote.name}");
+
+    //            currentNote.gameObject.SetActive(false);
+
+    //            if (hand == Hand.Right)
+    //                rightNoteIndex++;
+    //            else
+    //                leftNoteIndex++;
+
+    //            AudioSource audioToPlay = hand == Hand.Right ? rightHandAudio : leftHandAudio;
+    //            if (audioToPlay != null)
+    //            {
+    //                audioToPlay.Stop();
+    //            }
+    //            //Debug.Log($"{hand} hand: Long note completed, advancing to next");
+    //            return;
+    //        }
+
+    //        return;
+    //    }
+
+
+    //    // Check for regular misses (start note or regular notes)
+    //    float noteWorldY = GetNoteWorldY(currentNote);
+    //    float distanceSigned = noteWorldY - hitWindowY;
+
+    //    bool missedNote = false;
+
+    //    if (movementController.noteDirection > 0)
+    //    {
+    //        // Notes moving downward
+    //        missedNote = distanceSigned < -goodTolerance;
+    //    }
+    //    else
+    //    {
+    //        // Notes moving upward
+    //        missedNote = distanceSigned > goodTolerance;
+    //    }
+
+    //    if (missedNote)
+    //    {
+    //        UpdateScore(0, HitQuality.Miss, currentNote.noteWorth);
+    //        currentNote.gameObject.SetActive(false);
+
+    //        //Debug.Log($"{hand} hand: AUTO-MISS (passed window) - Score: {currentScore:F2}, Combo: {currentCombo}");
+
+    //        feedbackManager.Click(2, hand == Hand.Right); // 2 = miss
+
+    //        if (hand == Hand.Right)
+    //            rightNoteIndex++;
+    //        else
+    //            leftNoteIndex++;
+    //    }
+    //}
+
+
+
     float GetNoteWorldY(NoteData note)
     {
-        return GetNoteWorldY(note.GetComponent<RectTransform>());
-    }
+        RectTransform rect = note == null ? null : note.GetComponent<RectTransform>();
+        if (rect == null) return 0f;
 
-    float GetNoteWorldY(RectTransform rectTransform)
-    {
-        if (rectTransform == null)
-            return 0f;
-
-        // Get container offset
         float containerOffset = movementController.GetNoteContainerOffset();
-
-        // Get note's local position relative to container
-        float noteLocalY = rectTransform.anchoredPosition.y;
-
-        // Calculate world Y (container offset + note local position + parent offsets)
-        float noteWorldY = containerOffset + noteLocalY;
-
-        return noteWorldY;
-    }
-
-    /// <summary>
-    /// Evaluate hit quality based on distance from hit window
-    /// </summary>
-    HitQuality EvaluateHit(float distance)
-    {
-        if (distance <= perfectTolerance)
-            return HitQuality.Perfect;
-        else if (distance <= goodTolerance)
-            return HitQuality.Good;
-        else
-            return HitQuality.Miss;
+        return containerOffset + rect.anchoredPosition.y;
     }
 
     /// <summary>
@@ -532,19 +498,6 @@ public class NoteInputDetector : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Get final score (can be called at end of song)
-    /// </summary>
-    public float GetFinalScore()
-    {
-        return currentScore;
-    }
-
-    public int GetMaxCombo()
-    {
-        return maxCombo;
-    }
-
     enum Hand
     {
         Left,
@@ -557,14 +510,4 @@ public class NoteInputDetector : MonoBehaviour
         Good,
         Miss
     }
-}
-
-// Extension to NoteData class
-public partial class NoteData
-{
-    public bool startHit = false;      // For long notes: whether start was hit
-    public bool missedStart = false;   // For long notes: whether start was missed
-    public int noteWorth = 1;          // How many notes this is worth (for long notes)
-    public float startHitPosition = 0f; // Y position of whole note when start was hit
-    public float startEndDistance = 0f; // Distance between start and end note
 }

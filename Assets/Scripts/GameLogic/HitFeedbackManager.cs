@@ -4,75 +4,42 @@ using TMPro;
 
 public class HitFeedbackManager : MonoBehaviour
 {
-    [Header("Text Feedback References")]
-    [Tooltip("TextMeshPro elements for right hand track (0=Perfect, 1=Good, 2=Miss)")]
-    public TextMeshProUGUI[] rightHandTexts = new TextMeshProUGUI[3];
-
-    [Tooltip("TextMeshPro elements for left hand track (0=Perfect, 1=Good, 2=Miss)")]
-    public TextMeshProUGUI[] leftHandTexts = new TextMeshProUGUI[3];
-
-    [Header("Text Display Settings")]
-    [Tooltip("How long the text stays visible (in seconds)")]
-    public float textDisplayDuration = 0.5f;
+    [Header("Text Display Settings (0=Perfect, 1=Good, 2=Miss)")]
+    [SerializeField] private TextMeshProUGUI[] rightHandTexts = new TextMeshProUGUI[3];
+    [SerializeField] private TextMeshProUGUI[] leftHandTexts = new TextMeshProUGUI[3];
+    [SerializeField] private float textDisplayDuration = 0.5f;
 
     [Header("Sound References")]
-    [Tooltip("Sound to play on Perfect hit")]
-    public AudioClip perfectSound;
-
-    [Tooltip("Sound to play on Good hit")]
-    public AudioClip goodSound;
-
-    [Tooltip("Sound to play on Miss")]
-    public AudioClip missSound;
-
-    [Header("Aura Animation References")]
-    [Tooltip("Sprite/GameObject for right hand aura")]
-    public GameObject rightHandAura;
-
-    [Tooltip("Sprite/GameObject for left hand aura")]
-    public GameObject leftHandAura;
-
-    [Tooltip("Animator for right hand aura")]
-    public Animator rightHandAuraAnimator;
-
-    [Tooltip("Animator for left hand aura")]
-    public Animator leftHandAuraAnimator;
+    [SerializeField] private AudioClip sound;
+    private AudioSource audioSource;
 
     [Header("Aura Settings")]
-    [Tooltip("How long the aura animation plays (in seconds)")]
-    public float auraDuration = 0.3f;
-
-    // Audio source for playing sounds
-    private AudioSource audioSource;
+    [SerializeField] private GameObject rightHandAura;
+    [SerializeField] private GameObject leftHandAura;
+    [SerializeField] private Animator rightHandAuraAnimator;
+    [SerializeField] private Animator leftHandAuraAnimator;
+    [SerializeField] private float auraDuration = 0.3f;
 
     void Awake()
     {
-        // Get or add AudioSource component
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null)
         {
             audioSource = gameObject.AddComponent<AudioSource>();
         }
 
-        //// Initialize all texts as hidden
-        //HideAllTexts();
+        HideAllTexts();
 
-        //// Initialize auras as hidden
-        //if (rightHandAura != null)
-        //    rightHandAura.SetActive(false);
-        //if (leftHandAura != null)
-        //    leftHandAura.SetActive(false);
+        if (rightHandAura != null)
+            rightHandAura.SetActive(false);
+        if (leftHandAura != null)
+            leftHandAura.SetActive(false);
     }
 
-    /// <summary>
-    /// Main function to call when a note is hit
-    /// </summary>
-    /// <param name="quality">0 = Perfect, 1 = Good, 2 = Miss</param>
-    /// <param name="isRightHand">True for right hand, false for left hand</param>
     public void Click(int quality, bool isRightHand)
     {
-        // Display text feedback
-        //DisplayText(quality, isRightHand);
+        //Display text feedback
+        DisplayText(quality, isRightHand);
 
         // Play sound
         PlaySound(quality);
@@ -84,9 +51,16 @@ public class HitFeedbackManager : MonoBehaviour
         //}
     }
 
-    /// <summary>
-    /// Display the appropriate text for the hit quality
-    /// </summary>
+    void OnSongComplete()
+    {
+        //Debug.Log("=== SONG COMPLETE ===");
+        //Debug.Log($"Final Score: {currentScore:F2} / 100000");
+        //Debug.Log($"Max Combo: {maxCombo}");
+        //Debug.Log($"Notes Hit: {notesHit} / {totalNotes}");
+        //Debug.Log($"Accuracy: {(currentScore / 1000f):F2}%");
+    }
+
+    // =============================== TEXT ======================================
     void DisplayText(int quality, bool isRightHand)
     {
         TextMeshProUGUI[] texts = isRightHand ? rightHandTexts : leftHandTexts;
@@ -105,114 +79,16 @@ public class HitFeedbackManager : MonoBehaviour
             return;
         }
 
-        // Show the text
         targetText.gameObject.SetActive(true);
-
-        // Trigger animation (placeholder - setup animator later)
         Animator textAnimator = targetText.GetComponent<Animator>();
         if (textAnimator != null)
         {
             // TODO: Trigger animation here
             // Example: textAnimator.SetTrigger("Show");
         }
-
-        // Start coroutine to hide text after duration
         StartCoroutine(HideTextAfterDelay(targetText));
     }
 
-    /// <summary>
-    /// Hide text after the specified duration
-    /// </summary>
-    IEnumerator HideTextAfterDelay(TextMeshProUGUI text)
-    {
-        yield return new WaitForSeconds(textDisplayDuration);
-
-        if (text != null)
-        {
-            text.gameObject.SetActive(false);
-        }
-    }
-
-    /// <summary>
-    /// Play sound based on hit quality
-    /// </summary>
-    void PlaySound(int quality)
-    {
-        if (audioSource == null)
-        {
-            Debug.LogWarning("AudioSource not available!");
-            return;
-        }
-
-        AudioClip clipToPlay = null;
-
-        switch (quality)
-        {
-            case 0: // Perfect
-                clipToPlay = perfectSound;
-                break;
-            case 1: // Good
-                clipToPlay = goodSound;
-                break;
-            case 2: // Miss
-                clipToPlay = missSound;
-                break;
-        }
-
-        if (clipToPlay != null)
-        {
-            audioSource.PlayOneShot(clipToPlay);
-        }
-        else
-        {
-            Debug.LogWarning($"Sound clip not assigned for quality: {quality}");
-        }
-    }
-
-    /// <summary>
-    /// Show aura animation for the specified hand
-    /// </summary>
-    void ShowAura(bool isRightHand)
-    {
-        GameObject aura = isRightHand ? rightHandAura : leftHandAura;
-        Animator auraAnimator = isRightHand ? rightHandAuraAnimator : leftHandAuraAnimator;
-
-        if (aura == null)
-        {
-            Debug.LogWarning($"Aura not assigned for {(isRightHand ? "Right" : "Left")} hand");
-            return;
-        }
-
-        // Show the aura
-        aura.SetActive(true);
-
-        // Trigger animation if animator is assigned
-        if (auraAnimator != null)
-        {
-            // TODO: Trigger animation here
-            // Example: auraAnimator.SetTrigger("Hit");
-        }
-
-        // Start coroutine to hide aura after duration
-        StartCoroutine(HideAuraAfterDelay(aura));
-    }
-
-    /// <summary>
-    /// Hide aura after the specified duration
-    /// </summary>
-    IEnumerator HideAuraAfterDelay(GameObject aura)
-    {
-        yield return new WaitForSeconds(auraDuration);
-
-        if (aura != null)
-        {
-            aura.SetActive(false);
-        }
-    }
-
-    /// <summary>
-    /// Hide all text elements (used at initialization)
-    /// </summary>
     void HideAllTexts()
     {
         foreach (var text in rightHandTexts)
@@ -228,27 +104,60 @@ public class HitFeedbackManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Public function to manually play sound (optional)
-    /// </summary>
-    public void PlayHitSound(int quality)
+    IEnumerator HideTextAfterDelay(TextMeshProUGUI text)
     {
-        PlaySound(quality);
+        yield return new WaitForSeconds(textDisplayDuration);
+
+        if (text != null)
+        {
+            text.gameObject.SetActive(false);
+        }
     }
 
-    /// <summary>
-    /// Public function to manually show aura (optional)
-    /// </summary>
-    public void TriggerAura(bool isRightHand)
+    // ================================ AUDIO ==================================
+    void PlaySound(int quality)
     {
-        ShowAura(isRightHand);
+        if (audioSource == null)
+        {
+            Debug.LogWarning("AudioSource not available!");
+            return;
+        }
+
+        if (quality < 2) audioSource.PlayOneShot(sound);
+
     }
 
-    /// <summary>
-    /// Public function to manually show text (optional)
-    /// </summary>
-    public void ShowHitText(int quality, bool isRightHand)
+    // ==================== AURA EFFECT ===================
+    void ShowAura(bool isRightHand)
     {
-        DisplayText(quality, isRightHand);
+        GameObject aura = isRightHand ? rightHandAura : leftHandAura;
+        Animator auraAnimator = isRightHand ? rightHandAuraAnimator : leftHandAuraAnimator;
+
+        if (aura == null)
+        {
+            Debug.LogWarning($"Aura not assigned for {(isRightHand ? "Right" : "Left")} hand");
+            return;
+        }
+
+        aura.SetActive(true);
+
+        if (auraAnimator != null)
+        {
+            // TODO: Trigger animation here
+            // Example: auraAnimator.SetTrigger("Hit");
+        }
+
+        StartCoroutine(HideAuraAfterDelay(aura));
     }
+
+    IEnumerator HideAuraAfterDelay(GameObject aura)
+    {
+        yield return new WaitForSeconds(auraDuration);
+
+        if (aura != null)
+        {
+            aura.SetActive(false);
+        }
+    }
+
 }

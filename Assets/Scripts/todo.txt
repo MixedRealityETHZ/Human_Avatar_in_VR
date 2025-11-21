@@ -1,6 +1,5 @@
 Generic
 - add game UI (score, song name, difficulty)
-- add UI feedback (good, perfect, miss)
 - add start/end level animations (3,2,1 countdown / done!)
 - create difficulty selection menu
 - find 2 more songs (night of fire? / stop your self control?)
@@ -41,3 +40,4 @@ DONE
 - add smplx model with standing animation
 - find stage 3d element
 - find game assets
+- add UI feedback (good, perfect, miss)

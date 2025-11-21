@@ -7,54 +7,29 @@ using UnityEngine.UI;
 public class MidiNoteSpawner : MonoBehaviour
 {
     [Header("Song Selection")]
-    [Tooltip("Select a song from MidiLibrary")]
     public string selectedSongName = "MySweetBananaEasy";
 
     [Header("Visual Settings")]
-    [Tooltip("Sprite for regular notes (start and end of long notes)")]
     public Sprite noteSprite;
-
-    [Tooltip("Color for normal/short notes")]
     public Color normalNoteColor = Color.white;
-
-    [Tooltip("Color for start and end of long notes")]
     public Color longNoteColor = Color.cyan;
-
-    [Tooltip("Size of each note in units")]
     public float noteSize = 1f;
-
-    [Tooltip("Distance unit - each note/silence occupies this space")]
     public float distanceUnit = 1f;
-
-    [Tooltip("Color of the note trail for long notes")]
     public Color trailColor = Color.white;
-
-    [Tooltip("Width of the trail line")]
     public float trailWidth = 0.2f;
 
     [Header("Gameplay Settings")]
-    [Tooltip("Y position of the hit window")]
     public float hitWindowY = 0f;
-
-    [Tooltip("Z position of the notes")]
     public float notesZ = 0f;
-
-    [Tooltip("Direction notes move: 1 = downward (from top), -1 = upward (from bottom)")]
     public int noteDirection = 1;
 
     [Header("Canvas")]
-    [Tooltip("Canvas where notes will be spawned")]
-    //public Canvas targetCanvas;
     public RectTransform targetCanvas;
 
     [Header("Track Separation")]
-    [Tooltip("Horizontal offset for right hand track")]
     public float rightHandXOffset = 2f;
-
-    [Tooltip("Horizontal offset for left hand track")]
     public float leftHandXOffset = -2f;
 
-    // Internal data
     private List<MidiNote> rightHandNotes;
     private List<MidiNote> leftHandNotes;
     private GameObject rightHandContainer;
@@ -106,11 +81,9 @@ public class MidiNoteSpawner : MonoBehaviour
             return;
         }
 
-        // Parse the MIDI data
         MidiParser parser = new MidiParser();
         List<MidiNote> allNotes = parser.ParseMidiData(midiData);
 
-        // Separate notes by track
         rightHandNotes = new List<MidiNote>();
         leftHandNotes = new List<MidiNote>();
 
@@ -149,14 +122,12 @@ public class MidiNoteSpawner : MonoBehaviour
     /// </summary>
     void GenerateNoteObjects()
     {
-        // Create containers for organization
         rightHandContainer = new GameObject("RightHandNotes");
         rightHandContainer.transform.SetParent(targetCanvas.transform, false);
 
         leftHandContainer = new GameObject("LeftHandNotes");
         leftHandContainer.transform.SetParent(targetCanvas.transform, false);
 
-        // Generate notes for each hand
         GenerateTrackNotes(rightHandNotes, rightHandContainer, rightHandXOffset, "Right");
         GenerateTrackNotes(leftHandNotes, leftHandContainer, leftHandXOffset, "Left");
     }
@@ -168,34 +139,24 @@ public class MidiNoteSpawner : MonoBehaviour
     {
         if (notes.Count == 0) return;
 
-        // Calculate a consistent time-to-distance scale
-        // Find the shortest meaningful gap between notes to use as our base unit
         float minNoteDuration = GetMinimumNoteDuration(notes);
         float timePerUnit = minNoteDuration; // Each unit represents the shortest note duration
 
-        // Calculate starting position (one unit before hit window)
         float startY = hitWindowY - (noteDirection * distanceUnit);
         float currentY = startY;
 
         for (int i = 0; i < notes.Count; i++)
         {
             MidiNote note = notes[i];
-
-            // Calculate position based on absolute start time
-            // Convert note start time to Y position
             float noteY = startY + (noteDirection * (note.StartTime / timePerUnit) * distanceUnit);
-
-            // Determine if this is a long note (duration longer than 1.5x minimum)
             bool isLongNote = note.Duration > minNoteDuration * 1.5f;
 
             if (isLongNote)
             {
-                // Create long note with start, trail, and end
                 CreateLongNote(note, container, xOffset, noteY, handName, i, note.Duration / timePerUnit);
             }
             else
             {
-                // Create simple note
                 CreateSimpleNote(note, container, xOffset, noteY, handName, i);
             }
         }
@@ -239,11 +200,8 @@ public class MidiNoteSpawner : MonoBehaviour
     /// </summary>
     void CreateLongNote(MidiNote note, GameObject container, float xOffset, float yPos, string handName, int index, float durationInUnits)
     {
-        // Calculate length based on actual note duration
         // Subtract one unit so the end note doesn't overlap with the next note
         float totalLength = (durationInUnits - 1f) * distanceUnit;
-
-        // Ensure minimum length for long notes
         totalLength = Mathf.Max(totalLength, distanceUnit);
 
         // Create container for long note
@@ -330,7 +288,6 @@ public class MidiNoteSpawner : MonoBehaviour
                 minDuration = note.Duration;
         }
 
-        // Also check gaps between notes
         for (int i = 1; i < notes.Count; i++)
         {
             float gap = notes[i].StartTime - (notes[i - 1].StartTime + notes[i - 1].Duration);
@@ -340,54 +297,4 @@ public class MidiNoteSpawner : MonoBehaviour
 
         return minDuration > 0 ? minDuration : 1f;
     }
-
-    /// <summary>
-    /// Calculates average note duration for spacing
-    /// </summary>
-    float GetAverageNoteDuration(List<MidiNote> notes)
-    {
-        if (notes.Count == 0) return 1f;
-
-        float totalDuration = 0f;
-        foreach (var note in notes)
-        {
-            totalDuration += note.Duration;
-        }
-
-        return totalDuration / notes.Count;
-    }
-
-    /// <summary>
-    /// Helper to get notes list from container name
-    /// </summary>
-    List<MidiNote> GetNotesList(GameObject container)
-    {
-        if (container.name.Contains("Right"))
-            return rightHandNotes;
-        return leftHandNotes;
-    }
-
-    /// <summary>
-    /// Public method to reload with a different song
-    /// </summary>
-    public void LoadSong(string songName)
-    {
-        selectedSongName = songName;
-
-        // Clear existing notes
-        if (rightHandContainer != null) Destroy(rightHandContainer);
-        if (leftHandContainer != null) Destroy(leftHandContainer);
-
-        LoadAndParseSong();
-        GenerateNoteObjects();
-    }
-}
-
-/// <summary>
-/// Component to store MIDI note data on GameObjects
-/// </summary>
-public partial class NoteData : MonoBehaviour
-{
-    public MidiNote midiNote;
-    public bool isLongNote;
 }
