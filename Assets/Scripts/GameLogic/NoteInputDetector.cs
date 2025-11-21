@@ -319,7 +319,6 @@ public class NoteInputDetector : MonoBehaviour
             sr.enabled = false;
     }
 
-
     /// <summary>
     /// Check for notes that passed the good tolerance (auto-miss) and long note completions
     /// </summary>
@@ -376,97 +375,6 @@ public class NoteInputDetector : MonoBehaviour
 
         index++;
     }
-
-
-
-
-    //void CheckForMissedNotes()
-    //{
-    //    CheckMissedNotesForHand(Hand.Right);
-    //    CheckMissedNotesForHand(Hand.Left);
-    //}
-
-    //void CheckMissedNotesForHand(Hand hand)
-    //{
-    //    List<NoteData> notes = hand == Hand.Right ? rightHandNotes : leftHandNotes;
-    //    int currentIndex = hand == Hand.Right ? rightNoteIndex : leftNoteIndex;
-
-    //    if (currentIndex >= notes.Count)
-    //        return;
-
-    //    NoteData currentNote = notes[currentIndex];
-
-    //    if (!currentNote.gameObject.activeSelf)
-    //        return;
-
-    //    // If it's a long note with start hit, check if end note reached hit window
-    //    if (currentNote.isLongNote && currentNote.startHit)
-    //    {
-    //        // Debug.Log($"[{hand}] Long note check started for {currentNote.name}");
-
-    //        float currentWholeY = GetNoteWorldY(currentNote);
-    //        float distanceMoved = Mathf.Abs(currentWholeY - currentNote.startHitPosition);
-
-    //        // Debug.Log($"[{hand}] startHitPosition: {currentNote.startHitPosition}, currentWholeY: {currentWholeY}, distanceMoved: {distanceMoved}, startEndDistance: {currentNote.startEndDistance}");
-
-    //        if (distanceMoved >= currentNote.startEndDistance)
-    //        {
-    //            // Debug.Log($"[{hand}] Long note COMPLETE for {currentNote.name}");
-
-    //            currentNote.gameObject.SetActive(false);
-
-    //            if (hand == Hand.Right)
-    //                rightNoteIndex++;
-    //            else
-    //                leftNoteIndex++;
-
-    //            AudioSource audioToPlay = hand == Hand.Right ? rightHandAudio : leftHandAudio;
-    //            if (audioToPlay != null)
-    //            {
-    //                audioToPlay.Stop();
-    //            }
-    //            //Debug.Log($"{hand} hand: Long note completed, advancing to next");
-    //            return;
-    //        }
-
-    //        return;
-    //    }
-
-
-    //    // Check for regular misses (start note or regular notes)
-    //    float noteWorldY = GetNoteWorldY(currentNote);
-    //    float distanceSigned = noteWorldY - hitWindowY;
-
-    //    bool missedNote = false;
-
-    //    if (movementController.noteDirection > 0)
-    //    {
-    //        // Notes moving downward
-    //        missedNote = distanceSigned < -goodTolerance;
-    //    }
-    //    else
-    //    {
-    //        // Notes moving upward
-    //        missedNote = distanceSigned > goodTolerance;
-    //    }
-
-    //    if (missedNote)
-    //    {
-    //        UpdateScore(0, HitQuality.Miss, currentNote.noteWorth);
-    //        currentNote.gameObject.SetActive(false);
-
-    //        //Debug.Log($"{hand} hand: AUTO-MISS (passed window) - Score: {currentScore:F2}, Combo: {currentCombo}");
-
-    //        feedbackManager.Click(2, hand == Hand.Right); // 2 = miss
-
-    //        if (hand == Hand.Right)
-    //            rightNoteIndex++;
-    //        else
-    //            leftNoteIndex++;
-    //    }
-    //}
-
-
 
     float GetNoteWorldY(NoteData note)
     {

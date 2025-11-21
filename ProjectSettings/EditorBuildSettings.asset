@@ -14,6 +14,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Sandbox.unity
     guid: 6eb9bab15e5fa3846b839a7bc307b3d0
+  - enabled: 1
+    path: Assets/Scenes/GameLogic.unity
+    guid: 403c52a596855ba43a206abafb5b51a0
   m_configObjects:
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 6c0d0aea67354764fb0fc977f4f6a405,
       type: 2}
