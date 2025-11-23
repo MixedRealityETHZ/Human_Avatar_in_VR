@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -39,6 +40,7 @@ public class NoteInputDetector : MonoBehaviour
 
     [Tooltip("Feedback manager")]
     public HitFeedbackManager feedbackManager;
+    public GameObject scoreText;
 
     // Scoring
     private int totalNotes = 0;
@@ -53,9 +55,12 @@ public class NoteInputDetector : MonoBehaviour
     private List<NoteData> leftHandNotes = new List<NoteData>();
     private int rightNoteIndex = 0;
     private int leftNoteIndex = 0;
-
+    private TMP_Text scoreTMP;
     void Start()
     {
+
+        scoreTMP = scoreText.GetComponent<TMP_Text>();
+
         if (notesParentContainer == null)
         {
             Debug.LogError("Notes Parent Container not assigned!");
@@ -281,7 +286,7 @@ public class NoteInputDetector : MonoBehaviour
                     audioToPlay.Play(); // Start from beginning
                 }
 
-                Debug.Log($"{hand} hand: {quality} (Long note start, worth {note.noteWorth} notes) - Score: {currentScore:F2}, Combo: {currentCombo}");
+                //Debug.Log($"{hand} hand: {quality} (Long note start, worth {note.noteWorth} notes) - Score: {currentScore:F2}, Combo: {currentCombo}");
 
                 // DON'T advance index yet - wait for end note to reach hit window
             }
@@ -300,8 +305,10 @@ public class NoteInputDetector : MonoBehaviour
             else
                 leftNoteIndex++;
 
-            Debug.Log($"{hand} hand: {quality} - Score: {currentScore:F2}, Combo: {currentCombo}");
+            //Debug.Log($"{hand} hand: {quality} - Score: {currentScore:F2}, Combo: {currentCombo}");
+            //scoreTMP.text = currentScore.ToString("D6");
         }
+            scoreTMP.text = Mathf.RoundToInt(currentScore).ToString("D6");
     }
 
     /// <summary>

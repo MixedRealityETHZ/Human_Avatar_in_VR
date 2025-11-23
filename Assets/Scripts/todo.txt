@@ -1,9 +1,14 @@
 Generic
-- add game UI (score, song name, difficulty)
-- add start/end level animations (3,2,1 countdown / done!)
 - create difficulty selection menu
-- find 2 more songs (night of fire? / stop your self control?)
+- find 1 more song (night of fire? / stop your self control?)
 - create 2 more levels
+
+Input
+- fix input on sandbox
+- fix input in start menu
+- fix input in selection menu
+- fix input in game logic
+
 
 Stage 1 / MySweetBanana
 - create midi easy difficulty (follow the https://www.youtube.com/watch?v=z9dK0xlKMS4 pattern?)
@@ -14,8 +19,7 @@ Stage 1 / MySweetBanana
 - create easy mode for MySweetBanana and add it to the menu (only clone scene after everything else is done)
 
 Stage 2
-- choose song for Stage 2
-- create midi normal / easy difficulty for Stage 2
+- create midi normal difficulty for Stage 2
 - connect Stage 2 to selection menu
 - create 3d environment for Stage 2
 - create camera movement choreography for Stage 2
@@ -41,3 +45,7 @@ DONE
 - find stage 3d element
 - find game assets
 - add UI feedback (good, perfect, miss)
+- add start/end level animations (3,2,1 countdown / done!)
+- choose song for Stage 2 - Einstein Reggaeton
+- create midi easy difficulty for Stage 2
+- add game UI (score, song name, difficulty)

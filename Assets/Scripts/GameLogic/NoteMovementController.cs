@@ -26,6 +26,9 @@ public class NoteMovementController : MonoBehaviour
     [Header("Audio Source")]
     [SerializeField] private AudioSource audioSource;
 
+    [Header("Done Sequence")]
+    public GameObject doneSequence;
+
     private bool isPlaying = false;
     private float gameTime = 0f;
     private float movementSpeed;
@@ -132,6 +135,7 @@ public class NoteMovementController : MonoBehaviour
             currentPhase = GamePhase.EndingAudio;
             audioSource.clip = endingAudio;
             audioSource.Play();
+            doneSequence.SetActive(true);
             yield return new WaitForSeconds(endingAudio.length);
         }
 
