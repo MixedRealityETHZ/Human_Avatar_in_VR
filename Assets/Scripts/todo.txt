@@ -1,40 +1,36 @@
 Generic
-- create difficulty selection menu
-- find 1 more song (night of fire? / stop your self control?)
-- create 2 more levels
+- fix ui size with headset !!
 
 Input
-- fix input on sandbox - NEED TO TEST
-- fix input in start menu
-- fix input in selection menu
-- fix input in game logic
+- fix input on sandbox - DONE? NEED TO TEST !!
+- fix input in start menu & selection menu !!
+- fix input in game logic !!
 
+Game logic 
+- add score screen after level is over !!
+- ensure the level transition stays on top (check end of gamelogic) !!
+- add combo animation
+- add aura / particles animation
+- add leaderboard / name input
+- add black outline to notes / change note shape
 
 Stage 1 / MySweetBanana
-- create midi easy difficulty (follow the https://www.youtube.com/watch?v=z9dK0xlKMS4 pattern?)
-- connect MySweetBanana to selection menu
-- create 3d environment for MySweetBanana
-- create camera movement choreography for MySweetBanana
-- create character choreography for MySweetBanana (when animations and textures available)
-- create easy mode for MySweetBanana and add it to the menu (only clone scene after everything else is done)
+- create 3d environment for MySweetBanana !!
+- create character choreography for MySweetBanana (when animations and textures available) !
 
-Stage 2
-- create midi normal difficulty for Stage 2
-- connect Stage 2 to selection menu
-- create 3d environment for Stage 2
-- create camera movement choreography for Stage 2
+Stage 2 / Einstein
+- create 3d environment for Stage 2 !!
 - create character choreography for Stage 2 (when animations and textures available)
-- create easy / normal mode for Stage 2 and add it to the menu (only clone scene after everything else is done)
+- fix how notes start in this level
 
 Stage 3
-- choose song for Stage 3
-- create midi normal / easy difficulty for Stage 3
+- choose song for Stage 3 (night of fire? / stop your self control?)
+- create midi for Stage 3
 - connect Stage 3 to selection menu
 - create 3d environment for Stage 3
-- create camera movement choreography for Stage 3
 - create character choreography for Stage 3 (when animations and textures available)
-- create easy / normal mode for Stage 3 and add it to the menu (only clone scene after everything else is done)
 
+==============================================================================================================
 
 DONE
 - add sandbox option to selection menu
@@ -49,3 +45,17 @@ DONE
 - choose song for Stage 2 - Einstein Reggaeton
 - create midi easy difficulty for Stage 2
 - add game UI (score, song name, difficulty)
+- connect MySweetBanana to selection menu
+- connect Stage 2 to selection menu
+
+
+DISCARDED (can be done later if there is time)
+- create difficulty selection menu
+- create midi easy difficulty (follow the https://www.youtube.com/watch?v=z9dK0xlKMS4 pattern?)
+- create easy mode for MySweetBanana and add it to the menu (only clone scene after everything else is done)
+- create easy / normal mode for Stage 2 and add it to the menu (only clone scene after everything else is done)
+- create easy / normal mode for Stage 3 and add it to the menu (only clone scene after everything else is done)
+- create midi normal difficulty for Stage 2
+- create camera movement choreography for MySweetBanana
+- create camera movement choreography for Stage 2
+- create camera movement choreography for Stage 3
