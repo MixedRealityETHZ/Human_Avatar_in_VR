@@ -1,11 +1,13 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using TMPro;
-
+using UnityEngine.XR;
+using InputDevice = UnityEngine.XR.InputDevice;
+using CommonUsages = UnityEngine.XR.CommonUsages;
 public class RadialSelection : MonoBehaviour
 {
     public enum HandSide { Left, Right }
@@ -47,6 +49,7 @@ public class RadialSelection : MonoBehaviour
     private float textRadiusRatio = 0.8f;
     private float fontSize = 24f;
     private Color textColor = Color.white;
+    private bool triggerWasPressed = false;
 
     void Start()
     {
@@ -75,15 +78,38 @@ public class RadialSelection : MonoBehaviour
                 triggerReleased = true;
         }
 
-        // VR trigger
-        if (Gamepad.current != null)
-        {
-            var trigger = handSide == HandSide.Left ? Gamepad.current.leftTrigger : Gamepad.current.rightTrigger;
+        //// VR trigger
+        //if (Gamepad.current != null)
+        //{
+        //    var trigger = handSide == HandSide.Left ? Gamepad.current.leftTrigger : Gamepad.current.rightTrigger;
 
-            if (trigger.wasPressedThisFrame)
-                triggerPressed = true;
-            if (trigger.wasReleasedThisFrame)
-                triggerReleased = true;
+        //    if (trigger.wasPressedThisFrame)
+        //        triggerPressed = true;
+        //    if (trigger.wasReleasedThisFrame)
+        //        triggerReleased = true;
+        //}
+
+        // VR trigger
+        var controllerNode = handSide == HandSide.Left ? XRNode.LeftHand : XRNode.RightHand;
+        InputDevice controller = InputDevices.GetDeviceAtXRNode(controllerNode);
+
+        if (controller.isValid)
+        {
+            float triggerValue;
+            if (controller.TryGetFeatureValue(CommonUsages.trigger, out triggerValue))
+            {
+                bool triggerCurrentlyPressed = triggerValue > 0.5f; // Threshold for "pressed"
+
+                // Detect press
+                if (triggerCurrentlyPressed && !triggerWasPressed)
+                    triggerPressed = true;
+
+                // Detect release
+                if (!triggerCurrentlyPressed && triggerWasPressed)
+                    triggerReleased = true;
+
+                triggerWasPressed = triggerCurrentlyPressed;
+            }
         }
 
         // show menu on trigger press
