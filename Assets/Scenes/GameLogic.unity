@@ -1234,6 +1234,7 @@ MonoBehaviour:
   startDelay: 0.5
   audioSource: {fileID: 453386431}
   doneSequence: {fileID: 1227861828}
+  nextScene: 1
 --- !u!114 &453386433
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1343,16 +1344,16 @@ MonoBehaviour:
       m_Calls: []
   m_text: DONE!
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8b90fb9b72c8ac54dadb7b53fb59df45, type: 2}
-  m_sharedMaterial: {fileID: -9005111809149864018, guid: 8b90fb9b72c8ac54dadb7b53fb59df45,
+  m_fontAsset: {fileID: 11400000, guid: 1fe041e13bb254e44ae3849c8533e12f, type: 2}
+  m_sharedMaterial: {fileID: -9005111809149864018, guid: 1fe041e13bb254e44ae3849c8533e12f,
     type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294915313
-  m_fontColor: {r: 0.94539917, g: 0.2028302, b: 1, a: 1}
+    rgba: 4294935030
+  m_fontColor: {r: 0.9660764, g: 0.504717, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2421,16 +2422,16 @@ MonoBehaviour:
       m_Calls: []
   m_text: "LET'S \nGO!"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8b90fb9b72c8ac54dadb7b53fb59df45, type: 2}
-  m_sharedMaterial: {fileID: -9005111809149864018, guid: 8b90fb9b72c8ac54dadb7b53fb59df45,
+  m_fontAsset: {fileID: 11400000, guid: 1fe041e13bb254e44ae3849c8533e12f, type: 2}
+  m_sharedMaterial: {fileID: -9005111809149864018, guid: 1fe041e13bb254e44ae3849c8533e12f,
     type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294915313
-  m_fontColor: {r: 0.94539917, g: 0.2028302, b: 1, a: 1}
+    rgba: 4294935030
+  m_fontColor: {r: 0.9660764, g: 0.504717, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4251,7 +4252,7 @@ PrefabInstance:
     - target: {fileID: 6050035964458513037, guid: 0bfe029f2d65e16499db5b8079e169a8,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1
+      value: 17.42
       objectReference: {fileID: 0}
     - target: {fileID: 6050035964458513037, guid: 0bfe029f2d65e16499db5b8079e169a8,
         type: 3}
@@ -4522,6 +4523,6 @@ SceneRoots:
   - {fileID: 1061270558}
   - {fileID: 747358890}
   - {fileID: 359610046}
-  - {fileID: 1924085965}
   - {fileID: 1872175120}
   - {fileID: 453386430}
+  - {fileID: 1924085965}

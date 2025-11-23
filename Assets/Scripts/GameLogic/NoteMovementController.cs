@@ -28,6 +28,7 @@ public class NoteMovementController : MonoBehaviour
 
     [Header("Done Sequence")]
     public GameObject doneSequence;
+    public int nextScene;
 
     private bool isPlaying = false;
     private float gameTime = 0f;
@@ -141,17 +142,19 @@ public class NoteMovementController : MonoBehaviour
 
         currentPhase = GamePhase.Finished;
         OnSongComplete?.Invoke();
-        FinishScene();
+        //FinishScene();
+        FindObjectOfType<LevelLoader>().LoadIndexLevel(nextScene);
     }
 
     /// <summary>
     /// Called when the song sequence is complete
     /// Can be extended to handle scene transitions, scoring screens, etc.
     /// </summary>
-    void FinishScene()
-    {
-        //Debug.Log("FinishScene called - Song has ended");
-    }
+    //void FinishScene()
+    //{
+    //    //Debug.Log("FinishScene called - Song has ended");
+    //    LevelLoader.LoadIndexLevel(1);
+    //}
 
     /// <summary>
     /// Example method for loading next scene after delay
