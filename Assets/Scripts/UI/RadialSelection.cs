@@ -246,11 +246,16 @@ public class RadialSelection : MonoBehaviour
         }
 
         // joystick based on hand side
-        if (Gamepad.current != null)
+        var controllerNode = handSide == HandSide.Left ? XRNode.LeftHand : XRNode.RightHand;
+        InputDevice controller = InputDevices.GetDeviceAtXRNode(controllerNode);
+
+        if (controller.isValid)
         {
-            var joystick = handSide == HandSide.Left ? Gamepad.current.leftStick : Gamepad.current.rightStick;
-            Vector2 joystickInput = joystick.ReadValue();
-            inputDir += joystickInput;
+            Vector2 joystickInput;
+            if (controller.TryGetFeatureValue(CommonUsages.primary2DAxis, out joystickInput))
+            {
+                inputDir += joystickInput;
+            }
         }
 
         if (inputDir.sqrMagnitude > 0.1f)
