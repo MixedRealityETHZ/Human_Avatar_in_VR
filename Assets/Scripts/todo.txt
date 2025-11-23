@@ -1,5 +1,6 @@
 Generic
 - fix ui size with headset !!
+- change tmp font on score and songname and add black outline !! 
 
 Input
 - fix input on sandbox - DONE? NEED TO TEST !!
