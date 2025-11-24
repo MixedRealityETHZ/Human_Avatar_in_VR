@@ -1565,7 +1565,22 @@ PrefabInstance:
     - target: {fileID: 4646845533991873323, guid: 7bda9fd921332854f9aa5aa623bead36,
         type: 3}
       propertyPath: m_text
-      value: EXIT
+      value: "EXIT \n[X]"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4646845533991873323, guid: 7bda9fd921332854f9aa5aa623bead36,
+        type: 3}
+      propertyPath: m_fontSize
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 4646845533991873323, guid: 7bda9fd921332854f9aa5aa623bead36,
+        type: 3}
+      propertyPath: m_lineSpacing
+      value: -84.23
+      objectReference: {fileID: 0}
+    - target: {fileID: 4646845533991873323, guid: 7bda9fd921332854f9aa5aa623bead36,
+        type: 3}
+      propertyPath: m_fontSizeBase
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 7231320867782940810, guid: 7bda9fd921332854f9aa5aa623bead36,
         type: 3}
@@ -1942,6 +1957,7 @@ GameObject:
   m_Component:
   - component: {fileID: 968101267}
   - component: {fileID: 968101266}
+  - component: {fileID: 968101268}
   m_Layer: 0
   m_Name: UIcontroller
   m_TagString: Untagged
@@ -1977,6 +1993,34 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &968101268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 968101265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8eb8701e91fdfe4fadc803fa4a9f8cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  A_Action:
+    enabled: 0
+    loadSpecificIndex: 0
+    levelIndex: 0
+  B_Action:
+    enabled: 0
+    loadSpecificIndex: 0
+    levelIndex: 0
+  X_Action:
+    enabled: 1
+    loadSpecificIndex: 1
+    levelIndex: 1
+  Y_Action:
+    enabled: 0
+    loadSpecificIndex: 0
+    levelIndex: 0
 --- !u!1 &968641610
 GameObject:
   m_ObjectHideFlags: 0

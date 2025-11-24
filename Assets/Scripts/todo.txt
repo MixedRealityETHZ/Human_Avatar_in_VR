@@ -1,11 +1,10 @@
 Generic
 - fix ui size with headset !!
-- change tmp font on score and songname and add black outline !! 
 
 Input
 - fix input on sandbox - DONE? NEED TO TEST !!
-- fix input in start menu & selection menu !!
-- fix input in game logic !!
+- fix input in game logic - DONE? NEED TO TEST !!
+- fix input in start menu & selection menu - DONE? NEED TO TEST !!
 
 Game logic 
 - add score screen after level is over !!
@@ -48,7 +47,7 @@ DONE
 - add game UI (score, song name, difficulty)
 - connect MySweetBanana to selection menu
 - connect Stage 2 to selection menu
-
+- change tmp font on score and songname and add black outline
 
 DISCARDED (can be done later if there is time)
 - create difficulty selection menu

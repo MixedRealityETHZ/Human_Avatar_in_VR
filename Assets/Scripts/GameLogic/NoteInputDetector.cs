@@ -2,45 +2,35 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+using UnityEngine.XR;
+using InputDevice = UnityEngine.XR.InputDevice;
+using CommonUsages = UnityEngine.XR.CommonUsages;
 public class NoteInputDetector : MonoBehaviour
 {
     [Header("Hit Window Settings")]
-    [Tooltip("Y position of the hit window center")]
     public float hitWindowY = 0f;
-
-    [Tooltip("Transform of the right hand hit window (for visual reference)")]
     public Transform rightHitWindow;
-
-    [Tooltip("Transform of the left hand hit window (for visual reference)")]
     public Transform leftHitWindow;
 
     [Header("Tolerance Settings")]
-    [SerializeField]
-    [Tooltip("Perfect hit tolerance (distance from center in units)")]
+    [SerializeField] 
     private float perfectTolerance = 0.1f;
 
     [SerializeField]
-    [Tooltip("Good hit tolerance (distance from center in units)")]
     private float goodTolerance = 0.3f;
 
     [Header("References")]
-    [Tooltip("Parent container holding all notes")]
     public RectTransform notesParentContainer;
-
-    [Tooltip("Movement controller to get container offset")]
     public NoteMovementController movementController;
 
     [Header("Long Note Audio")]
-    [Tooltip("Audio source for right hand long notes")]
     public AudioSource rightHandAudio;
-
-    [Tooltip("Audio source for left hand long notes")]
     public AudioSource leftHandAudio;
 
-    [Tooltip("Feedback manager")]
+    [Header("Feedback manager")]
     public HitFeedbackManager feedbackManager;
     public GameObject scoreText;
+    public GameObject comboText;
 
     // Scoring
     private int totalNotes = 0;
@@ -55,11 +45,19 @@ public class NoteInputDetector : MonoBehaviour
     private List<NoteData> leftHandNotes = new List<NoteData>();
     private int rightNoteIndex = 0;
     private int leftNoteIndex = 0;
+
+    // Headset
+    private bool rightTriggerWasPressed = false;
+    private bool leftTriggerWasPressed = false;
+
+    // Text
     private TMP_Text scoreTMP;
+    private TMP_Text comboTMP;
     void Start()
     {
 
         scoreTMP = scoreText.GetComponent<TMP_Text>();
+        comboTMP = comboText.GetComponent<TMP_Text>();
 
         if (notesParentContainer == null)
         {
@@ -84,8 +82,19 @@ public class NoteInputDetector : MonoBehaviour
         if (Keyboard.current != null && Keyboard.current[Key.H].wasPressedThisFrame)
             rightPressed = true;
 
-        if (Gamepad.current != null && Gamepad.current.rightTrigger.wasPressedThisFrame)
-            rightPressed = true;
+        // Right hand VR trigger
+        InputDevice rightController = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
+        if (rightController.isValid)
+        {
+            float triggerValue;
+            if (rightController.TryGetFeatureValue(CommonUsages.trigger, out triggerValue))
+            {
+                bool triggerCurrentlyPressed = triggerValue > 0.5f;
+                if (triggerCurrentlyPressed && !rightTriggerWasPressed)
+                    rightPressed = true;
+                rightTriggerWasPressed = triggerCurrentlyPressed;
+            }
+        }
 
         if (rightPressed)
             HandleInput(Hand.Right);
@@ -95,17 +104,25 @@ public class NoteInputDetector : MonoBehaviour
         if (Keyboard.current != null && Keyboard.current[Key.F].wasPressedThisFrame)
             leftPressed = true;
 
-        if (Gamepad.current != null && Gamepad.current.leftTrigger.wasPressedThisFrame)
-            leftPressed = true;
+        // Left hand VR trigger
+        InputDevice leftController = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
+        if (leftController.isValid)
+        {
+            float triggerValue;
+            if (leftController.TryGetFeatureValue(CommonUsages.trigger, out triggerValue))
+            {
+                bool triggerCurrentlyPressed = triggerValue > 0.5f;
+                if (triggerCurrentlyPressed && !leftTriggerWasPressed)
+                    leftPressed = true;
+                leftTriggerWasPressed = triggerCurrentlyPressed;
+            }
+        }
 
         if (leftPressed)
             HandleInput(Hand.Left);
-            //HandleInput(leftHandNotes, ref leftNoteIndex, Hand.Left);
 
         CheckMissed(Hand.Right, rightHandNotes, ref rightNoteIndex, rightHandAudio);
         CheckMissed(Hand.Left, leftHandNotes, ref leftNoteIndex, leftHandAudio);
-
-        //CheckForMissedNotes();
     }
 
     void CollectNotes()
@@ -191,18 +208,9 @@ public class NoteInputDetector : MonoBehaviour
         if (!currentNote.gameObject.activeSelf)
             return;
 
-        // For long notes, check if we're hitting the start or it's already been hit
         if (currentNote.isLongNote)
         {
-            // If start already hit, ignore further input until end note arrives
-            if (currentNote.startHit)
-            {
-                Debug.Log($"{hand} hand: Ignoring input - waiting for long note end");
-                return;
-            }
-
-            // If start was missed, ignore further input
-            if (currentNote.missedStart)
+            if (currentNote.startHit || currentNote.missedStart)
                 return;
         }
 
@@ -210,7 +218,6 @@ public class NoteInputDetector : MonoBehaviour
         float noteWorldY = GetNoteWorldY(currentNote);
         float distanceFromHitWindow = Mathf.Abs(noteWorldY - hitWindowY);
 
-        // Evaluate hit quality
         //HitQuality quality = EvaluateHit(distanceFromHitWindow);
         HitQuality quality =
             distanceFromHitWindow <= perfectTolerance ? HitQuality.Perfect :
@@ -218,13 +225,8 @@ public class NoteInputDetector : MonoBehaviour
             HitQuality.Miss;
 
         if (quality == HitQuality.Miss)
-        {
-            // Too early
-            Debug.Log($"{hand} hand: Too early! Distance: {distanceFromHitWindow:F3}");
             return;
-        }
 
-        // Process hit
         ProcessHit(currentNote, quality, hand);
     }
 
@@ -244,20 +246,14 @@ public class NoteInputDetector : MonoBehaviour
                 note.missedStart = true;
                 UpdateScore(0, HitQuality.Miss, note.noteWorth);
 
-                // Move to next note
                 if (hand == Hand.Right)
                     rightNoteIndex++;
                 else
                     leftNoteIndex++;
-
-                Debug.Log($"{hand} hand: MISS (Long note start) - Score: {currentScore:F2}, Combo: {currentCombo}");
             }
             else
             {
-                // Mark start as hit and hide the start note
                 note.startHit = true;
-
-                // Record the current Y position of the whole note
                 note.startHitPosition = GetNoteWorldY(note);
 
                 // Calculate and store the distance between start and end note
@@ -270,25 +266,19 @@ public class NoteInputDetector : MonoBehaviour
                     note.startEndDistance = Mathf.Abs(endRect.anchoredPosition.y - startRect.anchoredPosition.y);
                 }
 
-                // Hide only the start note visual (not the entire GameObject)
                 HideStartNote(note);
 
-                // Award points for the long note
                 float pointsPerUnit = quality == HitQuality.Perfect ? scorePerPerfectNote : scorePerPerfectNote / 5f;
                 float totalPoints = pointsPerUnit * note.noteWorth;
                 UpdateScore(totalPoints, quality, note.noteWorth);
 
-                // Play long note audio
+                // long note audio
                 AudioSource audioToPlay = hand == Hand.Right ? rightHandAudio : leftHandAudio;
                 if (audioToPlay != null)
                 {
-                    audioToPlay.Stop(); // Stop any currently playing audio
-                    audioToPlay.Play(); // Start from beginning
+                    audioToPlay.Stop();
+                    audioToPlay.Play();
                 }
-
-                //Debug.Log($"{hand} hand: {quality} (Long note start, worth {note.noteWorth} notes) - Score: {currentScore:F2}, Combo: {currentCombo}");
-
-                // DON'T advance index yet - wait for end note to reach hit window
             }
         }
         else if (!note.isLongNote)
@@ -304,11 +294,7 @@ public class NoteInputDetector : MonoBehaviour
                 rightNoteIndex++;
             else
                 leftNoteIndex++;
-
-            //Debug.Log($"{hand} hand: {quality} - Score: {currentScore:F2}, Combo: {currentCombo}");
-            //scoreTMP.text = currentScore.ToString("D6");
         }
-            scoreTMP.text = Mathf.RoundToInt(currentScore).ToString("D6");
     }
 
     /// <summary>
@@ -367,7 +353,6 @@ public class NoteInputDetector : MonoBehaviour
         float worldY = GetNoteWorldY(note);
         float signed = worldY - hitWindowY;
 
-        // one boolean, no branches
         bool missed =
             movementController.noteDirection > 0
             ? signed < -goodTolerance
@@ -400,7 +385,6 @@ public class NoteInputDetector : MonoBehaviour
         currentScore += points;
         notesHit += noteWorth;
 
-        // Combo increases for both Perfect and Good
         if (quality == HitQuality.Perfect || quality == HitQuality.Good)
         {
             currentCombo++;
@@ -411,6 +395,18 @@ public class NoteInputDetector : MonoBehaviour
         {
             currentCombo = 0;
         }
+
+        scoreTMP.text = Mathf.RoundToInt(currentScore).ToString("D6");
+        //comboTMP.text = Mathf.RoundToInt(currentCombo).ToString();
+        comboTMP.text = Mathf.RoundToInt(currentCombo).ToString();
+
+        // hue goes 0 to 127 based on combo ratio
+        float ratio = totalNotes > 0 ? (float)currentCombo / totalNotes : 0f;
+        float hue = ratio * 127f;
+
+        // convert hue to Color, Unity wants 0–1 range
+        Color newColor = Color.HSVToRGB(hue / 127f, 1f, 1f);
+        comboTMP.color = newColor;
     }
 
     enum Hand

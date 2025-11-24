@@ -303,7 +303,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 1
+  m_text: A
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8b90fb9b72c8ac54dadb7b53fb59df45, type: 2}
   m_sharedMaterial: {fileID: -9005111809149864018, guid: 8b90fb9b72c8ac54dadb7b53fb59df45,
@@ -855,7 +855,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 2
+  m_text: B
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8b90fb9b72c8ac54dadb7b53fb59df45, type: 2}
   m_sharedMaterial: {fileID: -9005111809149864018, guid: 8b90fb9b72c8ac54dadb7b53fb59df45,
@@ -992,8 +992,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: SELECT DANCE!
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6801abc9cf0898b4baeb8feded8449f3, type: 2}
-  m_sharedMaterial: {fileID: -9005111809149864018, guid: 6801abc9cf0898b4baeb8feded8449f3,
+  m_fontAsset: {fileID: 11400000, guid: 8b90fb9b72c8ac54dadb7b53fb59df45, type: 2}
+  m_sharedMaterial: {fileID: -9005111809149864018, guid: 8b90fb9b72c8ac54dadb7b53fb59df45,
     type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -1456,6 +1456,7 @@ GameObject:
   - component: {fileID: 909059241}
   - component: {fileID: 909059240}
   - component: {fileID: 909059242}
+  - component: {fileID: 909059243}
   m_Layer: 0
   m_Name: EventSystem
   m_TagString: Untagged
@@ -1535,6 +1536,34 @@ MonoBehaviour:
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
   m_ScrollDeltaPerTick: 6
+--- !u!114 &909059243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 909059238}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8eb8701e91fdfe4fadc803fa4a9f8cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  A_Action:
+    enabled: 1
+    loadSpecificIndex: 1
+    levelIndex: 3
+  B_Action:
+    enabled: 1
+    loadSpecificIndex: 1
+    levelIndex: 4
+  X_Action:
+    enabled: 0
+    loadSpecificIndex: 1
+    levelIndex: 5
+  Y_Action:
+    enabled: 1
+    loadSpecificIndex: 1
+    levelIndex: 2
 --- !u!1 &1657133872
 GameObject:
   m_ObjectHideFlags: 0
@@ -2236,7 +2265,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 3
+  m_text: X
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8b90fb9b72c8ac54dadb7b53fb59df45, type: 2}
   m_sharedMaterial: {fileID: -9005111809149864018, guid: 8b90fb9b72c8ac54dadb7b53fb59df45,
@@ -2322,6 +2351,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1792220453}
     m_Modifications:
+    - target: {fileID: 4646845533991873323, guid: 7bda9fd921332854f9aa5aa623bead36,
+        type: 3}
+      propertyPath: m_text
+      value: SANDBOX [Y]
+      objectReference: {fileID: 0}
+    - target: {fileID: 4646845533991873323, guid: 7bda9fd921332854f9aa5aa623bead36,
+        type: 3}
+      propertyPath: m_fontSize
+      value: 19
+      objectReference: {fileID: 0}
+    - target: {fileID: 4646845533991873323, guid: 7bda9fd921332854f9aa5aa623bead36,
+        type: 3}
+      propertyPath: m_fontSizeBase
+      value: 19
+      objectReference: {fileID: 0}
     - target: {fileID: 7231320867782940810, guid: 7bda9fd921332854f9aa5aa623bead36,
         type: 3}
       propertyPath: m_Pivot.x
