@@ -30,7 +30,7 @@ public class NoteInputDetector : MonoBehaviour
     [Header("Feedback manager")]
     public HitFeedbackManager feedbackManager;
     public GameObject scoreText;
-    public GameObject comboText;
+    //public GameObject comboText;
 
     // Scoring
     private int totalNotes = 0;
@@ -52,12 +52,12 @@ public class NoteInputDetector : MonoBehaviour
 
     // Text
     private TMP_Text scoreTMP;
-    private TMP_Text comboTMP;
+    //private TMP_Text comboTMP;
     void Start()
     {
 
         scoreTMP = scoreText.GetComponent<TMP_Text>();
-        comboTMP = comboText.GetComponent<TMP_Text>();
+        //comboTMP = comboText.GetComponent<TMP_Text>();
 
         if (notesParentContainer == null)
         {
@@ -235,9 +235,6 @@ public class NoteInputDetector : MonoBehaviour
     /// </summary>
     void ProcessHit(NoteData note, HitQuality quality, Hand hand)
     {
-        int q = quality == HitQuality.Perfect ? 0 : (quality == HitQuality.Good ? 1 : 2);
-        bool isRight = hand == Hand.Right;
-        feedbackManager.Click(q, isRight);
         if (note.isLongNote && !note.startHit)
         {
             // Hitting the start of a long note
@@ -295,6 +292,10 @@ public class NoteInputDetector : MonoBehaviour
             else
                 leftNoteIndex++;
         }
+
+        int q = quality == HitQuality.Perfect ? 0 : (quality == HitQuality.Good ? 1 : 2);
+        bool isRight = hand == Hand.Right;
+        feedbackManager.Click(q, isRight, currentCombo);
     }
 
     /// <summary>
@@ -363,7 +364,7 @@ public class NoteInputDetector : MonoBehaviour
         UpdateScore(0, HitQuality.Miss, note.noteWorth);
         note.gameObject.SetActive(false);
 
-        feedbackManager.Click(2, hand == Hand.Right);
+        feedbackManager.Click(2, hand == Hand.Right, currentCombo);
 
         index++;
     }
@@ -376,6 +377,8 @@ public class NoteInputDetector : MonoBehaviour
         float containerOffset = movementController.GetNoteContainerOffset();
         return containerOffset + rect.anchoredPosition.y;
     }
+
+    public int GetTotalNotes() { return totalNotes; }
 
     /// <summary>
     /// Update score and combo
@@ -398,15 +401,15 @@ public class NoteInputDetector : MonoBehaviour
 
         scoreTMP.text = Mathf.RoundToInt(currentScore).ToString("D6");
         //comboTMP.text = Mathf.RoundToInt(currentCombo).ToString();
-        comboTMP.text = Mathf.RoundToInt(currentCombo).ToString();
+        //comboTMP.text = Mathf.RoundToInt(currentCombo).ToString();
 
-        // hue goes 0 to 127 based on combo ratio
-        float ratio = totalNotes > 0 ? (float)currentCombo / totalNotes : 0f;
-        float hue = ratio * 127f;
+        //// hue goes 0 to 127 based on combo ratio
+        //float ratio = totalNotes > 0 ? (float)currentCombo / totalNotes : 0f;
+        //float hue = ratio * 127f;
 
-        // convert hue to Color, Unity wants 0–1 range
-        Color newColor = Color.HSVToRGB(hue / 127f, 1f, 1f);
-        comboTMP.color = newColor;
+        //// convert hue to Color, Unity wants 0–1 range
+        //Color newColor = Color.HSVToRGB(hue / 127f, 1f, 1f);
+        //comboTMP.color = newColor;
     }
 
     enum Hand

@@ -1,15 +1,9 @@
 Generic
-- fix ui size with headset !!
-
-Input
-- fix input on sandbox - DONE? NEED TO TEST !!
-- fix input in game logic - DONE? NEED TO TEST !!
-- fix input in start menu & selection menu - DONE? NEED TO TEST !!
+- fix ui size with headset - DONE? TEST [StartMenu, SelectionMenu, Sandbox]!!
 
 Game logic 
 - add score screen after level is over !!
 - ensure the level transition stays on top (check end of gamelogic) !!
-- add combo animation
 - add aura / particles animation
 - add leaderboard / name input
 - add black outline to notes / change note shape
@@ -48,6 +42,10 @@ DONE
 - connect MySweetBanana to selection menu
 - connect Stage 2 to selection menu
 - change tmp font on score and songname and add black outline
+- fix input on sandbox
+- fix input in game logic
+- fix input in start menu & selection menu
+- add combo animation
 
 DISCARDED (can be done later if there is time)
 - create difficulty selection menu

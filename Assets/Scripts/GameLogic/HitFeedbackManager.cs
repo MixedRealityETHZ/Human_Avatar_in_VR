@@ -9,6 +9,10 @@ public class HitFeedbackManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI[] leftHandTexts = new TextMeshProUGUI[3];
     [SerializeField] private float textDisplayDuration = 0.5f;
 
+    public GameObject comboText;
+    public GameObject comboPoints;
+    private TMP_Text comboTMP;
+
     [Header("Sound References")]
     [SerializeField] private AudioClip sound;
     private AudioSource audioSource;
@@ -19,9 +23,14 @@ public class HitFeedbackManager : MonoBehaviour
     [SerializeField] private Animator rightHandAuraAnimator;
     [SerializeField] private Animator leftHandAuraAnimator;
     [SerializeField] private float auraDuration = 0.3f;
+    [SerializeField] private ParticleSystem comboParticles = default;
 
+
+    private int totalNotes;
     void Awake()
     {
+        comboTMP = comboPoints.GetComponent<TMP_Text>();
+
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null)
         {
@@ -36,8 +45,10 @@ public class HitFeedbackManager : MonoBehaviour
             leftHandAura.SetActive(false);
     }
 
-    public void Click(int quality, bool isRightHand)
+    public void Click(int quality, bool isRightHand, int combo)
     {
+        totalNotes = FindObjectOfType<NoteInputDetector>().GetTotalNotes();
+
         //Display text feedback
         DisplayText(quality, isRightHand);
 
@@ -49,6 +60,8 @@ public class HitFeedbackManager : MonoBehaviour
         //{
         //    ShowAura(isRightHand);
         //}
+
+        DisplayCombo(combo);
     }
 
     void OnSongComplete()
@@ -87,6 +100,14 @@ public class HitFeedbackManager : MonoBehaviour
             // Example: textAnimator.SetTrigger("Show");
         }
         StartCoroutine(HideTextAfterDelay(targetText));
+
+        //StartCoroutine(wait(textDisplayDuration));
+
+
+        //if (targetText != null)
+        //{
+        //    targetText.gameObject.SetActive(false);
+        //}
     }
 
     void HideAllTexts()
@@ -102,6 +123,12 @@ public class HitFeedbackManager : MonoBehaviour
             if (text != null)
                 text.gameObject.SetActive(false);
         }
+
+        if (comboPoints != null)
+            comboPoints.SetActive(false);
+
+        if (comboText != null)
+            comboText.SetActive(false);
     }
 
     IEnumerator HideTextAfterDelay(TextMeshProUGUI text)
@@ -124,6 +151,35 @@ public class HitFeedbackManager : MonoBehaviour
         }
 
         if (quality < 2) audioSource.PlayOneShot(sound);
+
+    }
+
+    // ========================= COMBO TEXT ==================================
+
+    void DisplayCombo(int combo)
+    {
+
+        if (combo > 2)
+        {
+            comboTMP.text = Mathf.RoundToInt(combo).ToString();
+
+            // hue goes 0 to 127 based on combo ratio
+            float ratio = totalNotes > 0 ? (float)combo / totalNotes : 0f;
+            float hue = ratio * 127f;
+
+            // convert hue to Color, Unity wants 0–1 range
+            Color newColor = Color.HSVToRGB(hue / 127f, 1f, 1f);
+            comboTMP.color = newColor;
+
+            comboPoints.SetActive(true);
+            comboText.SetActive(true);
+            comboParticles.Play();
+        } else
+        {
+            comboPoints.SetActive(false);
+            comboText.SetActive(false);
+        }
+        
 
     }
 
