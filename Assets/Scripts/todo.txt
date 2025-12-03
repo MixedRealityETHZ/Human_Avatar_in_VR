@@ -1,5 +1,6 @@
 Generic
 - fix ui size with headset - DONE? TEST [StartMenu, SelectionMenu, Sandbox]!!
+- if menu is open in sanbox, x in keyboard should not go back to menu !!!!!!!!!!
 
 Game logic 
 - improve aura for long notes and fix layer order !!
