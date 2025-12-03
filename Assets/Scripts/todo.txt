@@ -2,9 +2,10 @@ Generic
 - fix ui size with headset - DONE? TEST [StartMenu, SelectionMenu, Sandbox]!!
 
 Game logic 
+- improve aura for long notes and fix layer order !!
 - add score screen after level is over !!
 - ensure the level transition stays on top (check end of gamelogic) !!
-- add aura / particles animation
+
 - add leaderboard / name input
 - add black outline to notes / change note shape
 
@@ -46,6 +47,7 @@ DONE
 - fix input in game logic
 - fix input in start menu & selection menu
 - add combo animation
+- add aura / particles animation
 
 DISCARDED (can be done later if there is time)
 - create difficulty selection menu

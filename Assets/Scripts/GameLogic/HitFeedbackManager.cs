@@ -55,11 +55,11 @@ public class HitFeedbackManager : MonoBehaviour
         // Play sound
         PlaySound(quality);
 
-        // Show aura animation (only for Perfect and Good)
-        //if (quality != 2) // Don't show aura for miss
-        //{
-        //    ShowAura(isRightHand);
-        //}
+        //Show aura animation(only for Perfect and Good)
+            if (quality != 2) // Don't show aura for miss
+            {
+                ShowAura(isRightHand);
+            }
 
         DisplayCombo(combo);
     }
