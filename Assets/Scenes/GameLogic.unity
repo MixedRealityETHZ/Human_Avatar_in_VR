@@ -3865,7 +3865,7 @@ GameObject:
   - component: {fileID: 1598677448}
   - component: {fileID: 1598677447}
   m_Layer: 0
-  m_Name: aura
+  m_Name: aura_L_orange
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9158,7 +9158,7 @@ GameObject:
   - component: {fileID: 1855945626}
   - component: {fileID: 1855945625}
   m_Layer: 0
-  m_Name: aura_R
+  m_Name: aura_R_orange
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
