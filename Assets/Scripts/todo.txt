@@ -1,6 +1,4 @@
 Easy / Quick
-- add exit button
-- add button in selection menu to go back to main menu
 - add restart button
 - if menu is open in sanbox, x in keyboard should not go back to menu !!!!!!!!!!
 - improve aura for long notes and fix layer order !!
@@ -73,6 +71,8 @@ countdown and notes go through the stage whatever
 - create 3d environment for Stage 3
 - choose song for Stage 3 STAY
 - ensure the level transition stays on top (check end of gamelogic) DONE TEST !!
+- add exit button
+- add button in selection menu to go back to main menu
 
 
 DISCARDED (can be done later if there is time)
@@ -86,3 +86,10 @@ DISCARDED (can be done later if there is time)
 - create camera movement choreography for Stage 2
 - create camera movement choreography for Stage 3
 - spin movement
+
+
+
+ATTRIBUTION
+HOUSE ICON - <a href="https://www.flaticon.com/free-icons/home-address" title="home address icons">Home address icons created by KP Arts - Flaticon</a>
+MEDAL ICON - <a href="https://www.flaticon.com/free-icons/medal" title="medal icons">Medal icons created by apien - Flaticon</a>
+https://frutigeraeroarchive.org/resources/metro#metro

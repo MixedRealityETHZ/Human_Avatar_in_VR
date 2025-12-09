@@ -1161,7 +1161,28 @@ MonoBehaviour:
     function: 0
     targetObject: {fileID: 0}
     levelIndex: 0
+  rightTrigger:
+    enabled: 0
+    function: 0
+    targetObject: {fileID: 0}
+    levelIndex: 0
+  leftTrigger:
+    enabled: 0
+    function: 0
+    targetObject: {fileID: 0}
+    levelIndex: 0
+  rightGrip:
+    enabled: 0
+    function: 0
+    targetObject: {fileID: 0}
+    levelIndex: 0
+  leftGrip:
+    enabled: 0
+    function: 0
+    targetObject: {fileID: 0}
+    levelIndex: 0
   blockOnSpaceOrEnter: 0
+  triggerThreshold: 0.9
 --- !u!1 &911305396
 GameObject:
   m_ObjectHideFlags: 0
