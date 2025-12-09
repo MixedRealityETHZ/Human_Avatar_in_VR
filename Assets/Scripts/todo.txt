@@ -1,6 +1,4 @@
 Easy / Quick
-- add restart button
-- if menu is open in sanbox, x in keyboard should not go back to menu !!!!!!!!!!
 - improve aura for long notes and fix layer order !!
 
 Time-intensive
@@ -10,9 +8,8 @@ Time-intensive
 - add tutorial
 
 IDK
-- smoother note movement
+- smoother note movement?
 - fix text layer order
-- add black outline to notes / change note shape
 
 Stage 1 / MySweetBanana
 - create character choreography for MySweetBanana
@@ -73,6 +70,7 @@ countdown and notes go through the stage whatever
 - ensure the level transition stays on top (check end of gamelogic) DONE TEST !!
 - add exit button
 - add button in selection menu to go back to main menu
+- add restart button
 
 
 DISCARDED (can be done later if there is time)
@@ -86,10 +84,11 @@ DISCARDED (can be done later if there is time)
 - create camera movement choreography for Stage 2
 - create camera movement choreography for Stage 3
 - spin movement
+- if menu is open in sanbox, x in keyboard should not go back to menu (only a problem for keyboard)
+- add black outline to notes / change note shape
 
 
 
 ATTRIBUTION
 HOUSE ICON - <a href="https://www.flaticon.com/free-icons/home-address" title="home address icons">Home address icons created by KP Arts - Flaticon</a>
-MEDAL ICON - <a href="https://www.flaticon.com/free-icons/medal" title="medal icons">Medal icons created by apien - Flaticon</a>
 https://frutigeraeroarchive.org/resources/metro#metro
