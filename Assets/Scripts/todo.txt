@@ -1,21 +1,24 @@
+
+add exit button
+add button in selection menu to go back to main menu
+change how buttons are pressed
+
 Generic
-- fix ui size with headset - DONE? TEST [StartMenu, SelectionMenu, Sandbox]!!
 - if menu is open in sanbox, x in keyboard should not go back to menu !!!!!!!!!!
 
 Game logic 
 - improve aura for long notes and fix layer order !!
+
 - add score screen after level is over !!
-- ensure the level transition stays on top (check end of gamelogic) !!
+- ensure the level transition stays on top (check end of gamelogic) DONE TEST !!
 
 - add leaderboard / name input
 - add black outline to notes / change note shape
 
 Stage 1 / MySweetBanana
-- create 3d environment for MySweetBanana !!
 - create character choreography for MySweetBanana (when animations and textures available) !
 
 Stage 2 / Einstein
-- create 3d environment for Stage 2 !!
 - create character choreography for Stage 2 (when animations and textures available)
 - fix how notes start in this level
 
@@ -23,7 +26,6 @@ Stage 3
 - choose song for Stage 3 (night of fire? / stop your self control?)
 - create midi for Stage 3
 - connect Stage 3 to selection menu
-- create 3d environment for Stage 3
 - create character choreography for Stage 3 (when animations and textures available)
 
 ==============================================================================================================
@@ -49,6 +51,14 @@ DONE
 - fix input in start menu & selection menu
 - add combo animation
 - add aura / particles animation
+put score text/song name on stage background ok
+put stage closer to camera and put it up towards the model ok 
+countdown and notes go through the stage whatever
+- fix ui size with headset - DONE? TEST [StartMenu, SelectionMenu, Sandbox]!!
+- create 3d environment for MySweetBanana !!
+- create 3d environment for Stage 2 !!
+- create 3d environment for Stage 3
+
 
 DISCARDED (can be done later if there is time)
 - create difficulty selection menu
