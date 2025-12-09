@@ -1,32 +1,45 @@
-
-add exit button
-add button in selection menu to go back to main menu
-change how buttons are pressed
-
-Generic
+Easy / Quick
+- add exit button
+- add button in selection menu to go back to main menu
+- add restart button
 - if menu is open in sanbox, x in keyboard should not go back to menu !!!!!!!!!!
-
-Game logic 
 - improve aura for long notes and fix layer order !!
 
+Time-intensive
 - add score screen after level is over !!
-- ensure the level transition stays on top (check end of gamelogic) DONE TEST !!
-
 - add leaderboard / name input
+- change how buttons are pressed (point and click)
+- add tutorial
+
+IDK
+- smoother note movement
+- fix text layer order
 - add black outline to notes / change note shape
 
 Stage 1 / MySweetBanana
-- create character choreography for MySweetBanana (when animations and textures available) !
+- create character choreography for MySweetBanana
 
 Stage 2 / Einstein
-- create character choreography for Stage 2 (when animations and textures available)
+- create character choreography for Stage 2
 - fix how notes start in this level
 
-Stage 3
-- choose song for Stage 3 (night of fire? / stop your self control?)
+Stage 3 / STAY
 - create midi for Stage 3
 - connect Stage 3 to selection menu
-- create character choreography for Stage 3 (when animations and textures available)
+- create character choreography for Stage 3
+
+==============================================================================================================
+
+Report
+- ux experience
+- first we used A/Y buttons for rythm, then inner trigger, but users didnt like them, so we used trigger button and everyone loved it
+- we asked users which songs they preferred among a list of songs and ended up with these 3
+- we asked users which characters they wanted to see in the game and chose these 5
+- and dances too
+- we got feedback on ui
+- make people play and see how many points they got 
+- play each song twice and see if they improved
+- find out how to screenshot/screen record in headset
 
 ==============================================================================================================
 
@@ -58,6 +71,8 @@ countdown and notes go through the stage whatever
 - create 3d environment for MySweetBanana !!
 - create 3d environment for Stage 2 !!
 - create 3d environment for Stage 3
+- choose song for Stage 3 STAY
+- ensure the level transition stays on top (check end of gamelogic) DONE TEST !!
 
 
 DISCARDED (can be done later if there is time)
@@ -70,3 +85,4 @@ DISCARDED (can be done later if there is time)
 - create camera movement choreography for MySweetBanana
 - create camera movement choreography for Stage 2
 - create camera movement choreography for Stage 3
+- spin movement
