@@ -19,9 +19,9 @@ public class HitFeedbackManager : MonoBehaviour
 
     [Header("Aura Settings")]
     [SerializeField] private GameObject rightHandAura;
+    [SerializeField] private GameObject rightHandAuraBlue;
     [SerializeField] private GameObject leftHandAura;
-    [SerializeField] private Animator rightHandAuraAnimator;
-    [SerializeField] private Animator leftHandAuraAnimator;
+    [SerializeField] private GameObject leftHandAuraBlue;
     [SerializeField] private float auraDuration = 0.3f;
     [SerializeField] private ParticleSystem comboParticles = default;
 
@@ -43,9 +43,13 @@ public class HitFeedbackManager : MonoBehaviour
             rightHandAura.SetActive(false);
         if (leftHandAura != null)
             leftHandAura.SetActive(false);
+        if (rightHandAuraBlue != null)
+            rightHandAuraBlue.SetActive(false);
+        if (leftHandAuraBlue != null)
+            leftHandAuraBlue.SetActive(false);
     }
 
-    public void Click(int quality, bool isRightHand, int combo)
+    public void Click(int quality, bool isRightHand, int combo, bool isLongNote)
     {
         totalNotes = FindObjectOfType<NoteInputDetector>().GetTotalNotes();
 
@@ -58,7 +62,7 @@ public class HitFeedbackManager : MonoBehaviour
         //Show aura animation(only for Perfect and Good)
             if (quality != 2) // Don't show aura for miss
             {
-                ShowAura(isRightHand);
+                ShowAura(isRightHand, isLongNote);
             }
 
         DisplayCombo(combo);
@@ -184,10 +188,19 @@ public class HitFeedbackManager : MonoBehaviour
     }
 
     // ==================== AURA EFFECT ===================
-    void ShowAura(bool isRightHand)
+    void ShowAura(bool isRightHand, bool isLongNote)
     {
-        GameObject aura = isRightHand ? rightHandAura : leftHandAura;
-        Animator auraAnimator = isRightHand ? rightHandAuraAnimator : leftHandAuraAnimator;
+        Debug.Log($"islongnote? {isLongNote}");
+        GameObject aura;
+
+        if (isLongNote)
+        {
+            aura = isRightHand ? rightHandAuraBlue : leftHandAuraBlue;
+        }
+        else
+        {
+            aura = isRightHand ? rightHandAura : leftHandAura;
+        }
 
         if (aura == null)
         {
@@ -196,13 +209,6 @@ public class HitFeedbackManager : MonoBehaviour
         }
 
         aura.SetActive(true);
-
-        if (auraAnimator != null)
-        {
-            // TODO: Trigger animation here
-            // Example: auraAnimator.SetTrigger("Hit");
-        }
-
         StartCoroutine(HideAuraAfterDelay(aura));
     }
 

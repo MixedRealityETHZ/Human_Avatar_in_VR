@@ -295,7 +295,7 @@ public class NoteInputDetector : MonoBehaviour
 
         int q = quality == HitQuality.Perfect ? 0 : (quality == HitQuality.Good ? 1 : 2);
         bool isRight = hand == Hand.Right;
-        feedbackManager.Click(q, isRight, currentCombo);
+        feedbackManager.Click(q, isRight, currentCombo, note.isLongNote);
     }
 
     /// <summary>
@@ -364,7 +364,7 @@ public class NoteInputDetector : MonoBehaviour
         UpdateScore(0, HitQuality.Miss, note.noteWorth);
         note.gameObject.SetActive(false);
 
-        feedbackManager.Click(2, hand == Hand.Right, currentCombo);
+        feedbackManager.Click(2, hand == Hand.Right, currentCombo, note.isLongNote);
 
         index++;
     }

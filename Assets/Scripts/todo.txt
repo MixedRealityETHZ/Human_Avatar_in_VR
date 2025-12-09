@@ -1,6 +1,3 @@
-Easy / Quick
-- improve aura for long notes and fix layer order !!
-
 Time-intensive
 - add score screen after level is over !!
 - add leaderboard / name input
@@ -71,6 +68,7 @@ countdown and notes go through the stage whatever
 - add exit button
 - add button in selection menu to go back to main menu
 - add restart button
+- improve aura for long notes !!
 
 
 DISCARDED (can be done later if there is time)

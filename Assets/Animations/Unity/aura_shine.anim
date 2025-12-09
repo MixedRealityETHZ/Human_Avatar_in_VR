@@ -21,15 +21,15 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -1543715425, guid: 417e2ff8a40d8ad44861e4693641c3d0, type: 3}
+      value: {fileID: 1563234090, guid: 6a28ccced8b07ad439ee57d62fe9299b, type: 3}
     - time: 0.083333336
-      value: {fileID: -1156356638, guid: 417e2ff8a40d8ad44861e4693641c3d0, type: 3}
+      value: {fileID: 36126833, guid: 6a28ccced8b07ad439ee57d62fe9299b, type: 3}
     - time: 0.16666667
-      value: {fileID: 1110578394, guid: 417e2ff8a40d8ad44861e4693641c3d0, type: 3}
+      value: {fileID: -1914588489, guid: 6a28ccced8b07ad439ee57d62fe9299b, type: 3}
     - time: 0.21666667
-      value: {fileID: -734524681, guid: 417e2ff8a40d8ad44861e4693641c3d0, type: 3}
+      value: {fileID: -1534620713, guid: 6a28ccced8b07ad439ee57d62fe9299b, type: 3}
     - time: 0.28333333
-      value: {fileID: -1821125324, guid: 417e2ff8a40d8ad44861e4693641c3d0, type: 3}
+      value: {fileID: 1066819735, guid: 6a28ccced8b07ad439ee57d62fe9299b, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -52,11 +52,11 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: -1543715425, guid: 417e2ff8a40d8ad44861e4693641c3d0, type: 3}
-    - {fileID: -1156356638, guid: 417e2ff8a40d8ad44861e4693641c3d0, type: 3}
-    - {fileID: 1110578394, guid: 417e2ff8a40d8ad44861e4693641c3d0, type: 3}
-    - {fileID: -734524681, guid: 417e2ff8a40d8ad44861e4693641c3d0, type: 3}
-    - {fileID: -1821125324, guid: 417e2ff8a40d8ad44861e4693641c3d0, type: 3}
+    - {fileID: 1563234090, guid: 6a28ccced8b07ad439ee57d62fe9299b, type: 3}
+    - {fileID: 36126833, guid: 6a28ccced8b07ad439ee57d62fe9299b, type: 3}
+    - {fileID: -1914588489, guid: 6a28ccced8b07ad439ee57d62fe9299b, type: 3}
+    - {fileID: -1534620713, guid: 6a28ccced8b07ad439ee57d62fe9299b, type: 3}
+    - {fileID: 1066819735, guid: 6a28ccced8b07ad439ee57d62fe9299b, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
