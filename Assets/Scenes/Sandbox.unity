@@ -1895,7 +1895,7 @@ Light:
     m_Strength: 1
     m_Bias: 0.05
     m_NormalBias: 0.4
-    m_NearPlane: 0.2
+    m_NearPlane: 0.45
     m_CullingMatrixOverride:
       e00: 1
       e01: 0
@@ -2645,6 +2645,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: smplx-neutral
       objectReference: {fileID: 0}
+    - target: {fileID: 7331334159182204546, guid: f24ca754790b36743a91502d1d149334,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 274f02ac9cb5170429cc894ea9c61e18, type: 2}
     - target: {fileID: 8823316485904263882, guid: f24ca754790b36743a91502d1d149334,
         type: 3}
       propertyPath: showJointPositions
@@ -2725,7 +2730,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   handSide: 1
   animationController: {fileID: 192356426}
-  textureController: {fileID: 192356426}
+  textureController: {fileID: 1367314444}
   radialPrefab: {fileID: 9142898801872852239, guid: 4b35f7f8d8334f54e997a15d0e9f5605,
     type: 3}
   radialPartCanvas: {fileID: 976012270}
@@ -3092,6 +3097,59 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!1 &1367314443
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1367314445}
+  - component: {fileID: 1367314444}
+  m_Layer: 0
+  m_Name: TextureController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1367314444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1367314443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 985cf08ae6057334c81dd5a97a5feae3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  smplxModel: {fileID: 1225084080}
+  availableMaterials:
+  - {fileID: 2100000, guid: 1eca3fd86d72b3343b615dd645a1d915, type: 2}
+  - {fileID: 2100000, guid: dc35dff1d60d7ae4ca1e65a7f9c9d9c2, type: 2}
+  - {fileID: 2100000, guid: 274f02ac9cb5170429cc894ea9c61e18, type: 2}
+  - {fileID: 2100000, guid: e5a372a59b9912b4292cd6018068edc7, type: 2}
+  - {fileID: 2100000, guid: 046ef430d5cafba47a40e0259c7e98f4, type: 2}
+  - {fileID: 2100000, guid: 297fc43c5ee50564eb6df442af10e085, type: 2}
+  useSharedMaterial: 0
+--- !u!4 &1367314445
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1367314443}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.1479826, y: 2, z: -1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1391797901
 GameObject:
   m_ObjectHideFlags: 0
@@ -3557,7 +3615,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   handSide: 0
   animationController: {fileID: 192356426}
-  textureController: {fileID: 192356426}
+  textureController: {fileID: 1367314444}
   radialPrefab: {fileID: 9142898801872852239, guid: 4b35f7f8d8334f54e997a15d0e9f5605,
     type: 3}
   radialPartCanvas: {fileID: 2115110885}
@@ -4173,6 +4231,7 @@ SceneRoots:
   - {fileID: 1614946616}
   - {fileID: 747358890}
   - {fileID: 192356427}
+  - {fileID: 1367314445}
   - {fileID: 1228724520}
   - {fileID: 388456772}
   - {fileID: 359610046}
