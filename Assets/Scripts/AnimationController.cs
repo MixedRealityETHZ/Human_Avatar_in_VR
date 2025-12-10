@@ -117,4 +117,9 @@ public class AnimationController : MonoBehaviour
     {
         return currentMotion;
     }
+
+    public int GetAnimationCount()
+    {
+        return bestAnimations.Count;
+    }
 }
