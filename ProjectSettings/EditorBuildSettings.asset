@@ -14,15 +14,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Sandbox.unity
     guid: 6eb9bab15e5fa3846b839a7bc307b3d0
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Einstein.unity
     guid: 1df606c47daf01f49b64835979e89e80
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/GameLogic.unity
     guid: addfc83f46fda204681e87efcc448493
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/MySweetBanana.unity
     guid: 4b450c42c7dbf724eb4d9d1ea098eddd
+  - enabled: 0
+    path: Assets/Scenes/cubetest.unity
+    guid: a4b66567c0b142f4ba0142a9e48279bb
   m_configObjects:
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 6c0d0aea67354764fb0fc977f4f6a405,
       type: 2}
