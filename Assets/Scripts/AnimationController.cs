@@ -147,4 +147,28 @@ public class AnimationController : MonoBehaviour
     {
         return bestAnimations.Count;
     }
+
+    // Reload the current animation from the beginning and reset position
+    public void ReloadCurrentAnimation()
+    {
+        if (smplxModel == null || smplxModel.motionJsonFile == null)
+        {
+            Debug.LogWarning("[AnimationController] Cannot reload - no animation loaded");
+            return;
+        }
+
+        Debug.Log($"[AnimationController] Reloading current animation: {smplxModel.motionJsonFile.name}");
+
+        // Reset position to initial
+        if (pelvisTransform != null)
+        {
+            pelvisTransform.position = initialPosition;
+            pelvisTransform.rotation = initialRotation;
+            Debug.Log($"[AnimationController] Reset pelvis to initial position: {initialPosition}");
+        }
+
+        // Reload the animation from frame 0
+        smplxModel.LoadMotionData(smplxModel.motionJsonFile.text);
+        smplxModel.Play();
+    }
 }

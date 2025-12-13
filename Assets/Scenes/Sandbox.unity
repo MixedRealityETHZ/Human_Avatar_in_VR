@@ -350,7 +350,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &192356426
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1149,6 +1149,315 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 430258915}
   m_CullTransparentMesh: 1
+--- !u!1 &499373495 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1092118735512410954, guid: f24ca754790b36743a91502d1d149334,
+    type: 3}
+  m_PrefabInstance: {fileID: 1061270558}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &499373496 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1421199920054137404, guid: f24ca754790b36743a91502d1d149334,
+    type: 3}
+  m_PrefabInstance: {fileID: 1061270558}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &499373497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 499373495}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9ad66e7cc9a2754d8ea989740c9f00d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_InteractionManager: {fileID: 0}
+  m_Colliders: []
+  m_InteractionLayers:
+    m_Bits: 1
+  m_DistanceCalculationMode: 1
+  m_SelectMode: 1
+  m_FocusMode: 1
+  m_CustomReticle: {fileID: 0}
+  m_AllowGazeInteraction: 0
+  m_AllowGazeSelect: 0
+  m_OverrideGazeTimeToSelect: 0
+  m_GazeTimeToSelect: 0.5
+  m_OverrideTimeToAutoDeselectGaze: 0
+  m_TimeToAutoDeselectGaze: 3
+  m_AllowGazeAssistance: 0
+  m_FirstHoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastHoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstSelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastSelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstFocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastFocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Activated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Deactivated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_StartingHoverFilters: []
+  m_StartingSelectFilters: []
+  m_StartingInteractionStrengthFilters: []
+  isGazePinchSelected:
+    active: 0
+    onEntered:
+      m_PersistentCalls:
+        m_Calls: []
+    onExited:
+      m_PersistentCalls:
+        m_Calls: []
+  isRaySelected:
+    active: 0
+    onEntered:
+      m_PersistentCalls:
+        m_Calls: []
+    onExited:
+      m_PersistentCalls:
+        m_Calls: []
+  isPokeSelected:
+    active: 0
+    onEntered:
+      m_PersistentCalls:
+        m_Calls: []
+    onExited:
+      m_PersistentCalls:
+        m_Calls: []
+  isGrabSelected:
+    active: 0
+    onEntered:
+      m_PersistentCalls:
+        m_Calls: []
+    onExited:
+      m_PersistentCalls:
+        m_Calls: []
+  isGazeHovered:
+    active: 0
+    onEntered:
+      m_PersistentCalls:
+        m_Calls: []
+    onExited:
+      m_PersistentCalls:
+        m_Calls: []
+  isGazePinchHovered:
+    active: 0
+    onEntered:
+      m_PersistentCalls:
+        m_Calls: []
+    onExited:
+      m_PersistentCalls:
+        m_Calls: []
+  isRayHovered:
+    active: 0
+    onEntered:
+      m_PersistentCalls:
+        m_Calls: []
+    onExited:
+      m_PersistentCalls:
+        m_Calls: []
+  isGrabHovered:
+    active: 0
+    onEntered:
+      m_PersistentCalls:
+        m_Calls: []
+    onExited:
+      m_PersistentCalls:
+        m_Calls: []
+  isPokeHovered:
+    active: 0
+    onEntered:
+      m_PersistentCalls:
+        m_Calls: []
+    onExited:
+      m_PersistentCalls:
+        m_Calls: []
+  isActiveHovered:
+    active: 0
+    onEntered:
+      m_PersistentCalls:
+        m_Calls: []
+    onExited:
+      m_PersistentCalls:
+        m_Calls: []
+  disabledInteractorTypes:
+  - reference: MixedReality.Toolkit.IPokeInteractor, MixedReality.Toolkit.Core
+  <ToggleMode>k__BackingField: 0
+  <SelectThreshold>k__BackingField: 0.9
+  <DeselectThreshold>k__BackingField: 0.1
+  <TriggerOnRelease>k__BackingField: 1
+  <UseGazeDwell>k__BackingField: 0
+  <GazeDwellTime>k__BackingField: 1
+  <UseFarDwell>k__BackingField: 0
+  <FarDwellTime>k__BackingField: 1
+  allowSelectByVoice: 1
+  speechRecognitionKeyword: select
+  <VoiceRequiresFocus>k__BackingField: 1
+  <SelectRequiresHover>k__BackingField: 0
+  <IsToggled>k__BackingField:
+    active: 0
+    onEntered:
+      m_PersistentCalls:
+        m_Calls: []
+    onExited:
+      m_PersistentCalls:
+        m_Calls: []
+  <OnClicked>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  <OnEnabled>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  <OnDisabled>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  hostTransform: {fileID: 499373496}
+  allowedManipulations: 7
+  allowedInteractionTypes: -2147483641
+  rigidbodyMovementType: 0
+  applyTorque: 1
+  springForceSoftness: 0.1
+  springTorqueSoftness: 0.1
+  springDamping: 1
+  springForceLimit: 100
+  rotationAnchorNear: 1
+  rotationAnchorFar: 1
+  releaseBehavior: 3
+  transformSmoothingLogicType:
+    reference: MixedReality.Toolkit.SpatialManipulation.DefaultTransformSmoothingLogic,
+      MixedReality.Toolkit.SpatialManipulation
+  smoothingFar: 1
+  smoothingNear: 1
+  moveLerpTime: 0.001
+  rotateLerpTime: 0.001
+  scaleLerpTime: 0.001
+  enableConstraints: 1
+  constraintsManager: {fileID: 0}
+  manipulationLogicTypes:
+    moveLogicType:
+      reference: MixedReality.Toolkit.SpatialManipulation.MoveLogic, MixedReality.Toolkit.SpatialManipulation
+    rotateLogicType:
+      reference: MixedReality.Toolkit.SpatialManipulation.RotateLogic, MixedReality.Toolkit.SpatialManipulation
+    scaleLogicType:
+      reference: MixedReality.Toolkit.SpatialManipulation.ScaleLogic, MixedReality.Toolkit.SpatialManipulation
+--- !u!114 &499373498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 499373495}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f3f2652d4ff14543be4d1ece28036a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  boundsVisualsPrefab: {fileID: 0}
+  boundsCalculationMethod: 0
+  includeInactiveObjects: 0
+  overrideBounds: 0
+  boundsOverride: {fileID: 0}
+  flattenMode: 1
+  boundsPadding: 0.01
+  interactable: {fileID: 499373497}
+  toggleHandlesOnClick: 1
+  dragToggleThreshold: 0.02
+  target: {fileID: 499373496}
+  handlesActive: 0
+  enabledHandles: 3
+  rotateAnchor: 1
+  scaleAnchor: 0
+  scaleBehavior: 0
+  smoothingActive: 1
+  rotateLerpTime: 0.00001
+  scaleLerpTime: 0.00001
+  translateLerpTime: 0.00001
+  enableConstraints: 1
+  constraintsManager: {fileID: 0}
+  manipulationLogicTypes:
+    moveLogicType:
+      reference: MixedReality.Toolkit.SpatialManipulation.BoundsControlMoveLogic,
+        MixedReality.Toolkit.SpatialManipulation
+    rotateLogicType:
+      reference: MixedReality.Toolkit.SpatialManipulation.BoundsControlRotateLogic,
+        MixedReality.Toolkit.SpatialManipulation
+    scaleLogicType:
+      reference: MixedReality.Toolkit.SpatialManipulation.BoundsControlScaleLogic,
+        MixedReality.Toolkit.SpatialManipulation
+  manipulationStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  manipulationEnded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &499373499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 499373495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50cdab0cd5a0916419324bb54314773d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  autoConstraintSelection: 1
+  selectedConstraints: []
+--- !u!135 &499373500
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 499373495}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Radius: 0.07
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &602450786
 GameObject:
   m_ObjectHideFlags: 0
@@ -2678,7 +2987,7 @@ PrefabInstance:
     - target: {fileID: 8823316485904263882, guid: f24ca754790b36743a91502d1d149334,
         type: 3}
       propertyPath: showJointPositions
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8906880297349900603, guid: f24ca754790b36743a91502d1d149334,
         type: 3}
@@ -2751,6 +3060,22 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 2111271645}
+    - targetCorrespondingSourceObject: {fileID: 1092118735512410954, guid: f24ca754790b36743a91502d1d149334,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 499373500}
+    - targetCorrespondingSourceObject: {fileID: 1092118735512410954, guid: f24ca754790b36743a91502d1d149334,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 499373499}
+    - targetCorrespondingSourceObject: {fileID: 1092118735512410954, guid: f24ca754790b36743a91502d1d149334,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 499373498}
+    - targetCorrespondingSourceObject: {fileID: 1092118735512410954, guid: f24ca754790b36743a91502d1d149334,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 499373497}
   m_SourcePrefab: {fileID: 100100000, guid: f24ca754790b36743a91502d1d149334, type: 3}
 --- !u!1 &1114938576
 GameObject:
@@ -2762,6 +3087,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1114938578}
   - component: {fileID: 1114938577}
+  - component: {fileID: 1114938579}
   m_Layer: 0
   m_Name: TextureSelection
   m_TagString: Untagged
@@ -2813,6 +3139,35 @@ Transform:
   - {fileID: 976012270}
   m_Father: {fileID: 822699773}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1114938579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1114938576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 752d8a07a43ce58478880314dc38c4d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  handSide: 1
+  animationController: {fileID: 192356426}
+  textureController: {fileID: 1367314444}
+  radialPrefab: {fileID: 9142898801872852239, guid: 4b35f7f8d8334f54e997a15d0e9f5605,
+    type: 3}
+  radialPartCanvas: {fileID: 976012270}
+  audioSource: {fileID: 0}
+  openMenuSound: {fileID: 8300000, guid: 4b32d4703567c144cb98267563b52dd1, type: 3}
+  selectionChangeSound: {fileID: 8300000, guid: 6aa447f80cffbb74eb3b40c6dc4cab22,
+    type: 3}
+  closeMenuSound: {fileID: 8300000, guid: 30cca8c4ae355024988c99075128bac7, type: 3}
+  highlightColor: {r: 0.6509804, g: 0.20392157, b: 0.27450982, a: 0.5019608}
+  normalColor: {r: 1, g: 0.47058824, b: 0.12156863, a: 0.5019608}
+  shadowColor: {r: 1, g: 0.98039216, b: 0, a: 0.5019608}
+  highlightScaleMultiplier: 1.2
+  joystickThreshold: 0.3
+  font: {fileID: 0}
 --- !u!1 &1192118954
 GameObject:
   m_ObjectHideFlags: 0
@@ -3448,7 +3803,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1367314444
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3929,6 +4284,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1869014174}
   - component: {fileID: 1869014173}
+  - component: {fileID: 1869014175}
   m_Layer: 0
   m_Name: AnimationSelection
   m_TagString: Untagged
@@ -3980,6 +4336,35 @@ Transform:
   - {fileID: 2115110885}
   m_Father: {fileID: 822699773}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1869014175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1869014172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 752d8a07a43ce58478880314dc38c4d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  handSide: 0
+  animationController: {fileID: 192356426}
+  textureController: {fileID: 1367314444}
+  radialPrefab: {fileID: 9142898801872852239, guid: 4b35f7f8d8334f54e997a15d0e9f5605,
+    type: 3}
+  radialPartCanvas: {fileID: 2115110885}
+  audioSource: {fileID: 0}
+  openMenuSound: {fileID: 8300000, guid: 4b32d4703567c144cb98267563b52dd1, type: 3}
+  selectionChangeSound: {fileID: 8300000, guid: 6aa447f80cffbb74eb3b40c6dc4cab22,
+    type: 3}
+  closeMenuSound: {fileID: 8300000, guid: 30cca8c4ae355024988c99075128bac7, type: 3}
+  highlightColor: {r: 0.015686275, g: 0.20784314, b: 0.39607844, a: 0.5019608}
+  normalColor: {r: 0.29803923, g: 0.8235294, b: 0.98039216, a: 0.5019608}
+  shadowColor: {r: 0.53333336, g: 1, b: 0.96862745, a: 0.5019608}
+  highlightScaleMultiplier: 1.2
+  joystickThreshold: 0.3
+  font: {fileID: 0}
 --- !u!1001 &1924085965
 PrefabInstance:
   m_ObjectHideFlags: 0
