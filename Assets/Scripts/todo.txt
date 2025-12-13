@@ -1,14 +1,8 @@
 10/12/2025
 - add pause button / pause screen
 - add tutorial
-- add leaderboard 
 
-11/12/2025
-- add score screen after level is over !! [working on it] 6 LETTERS NAME + TOP 12 SCORES
-- add leaderboard name input [working on it]
 - change how buttons are pressed (point and click)
-
-12/12/2025
 - completely change game logic
 
 IDK
@@ -76,7 +70,9 @@ countdown and notes go through the stage whatever
 - add button in selection menu to go back to main menu
 - add restart button
 - improve aura for long notes !!
-
+- add leaderboard 
+- add leaderboard name input [working on it]
+- add score screen after level is over !! [working on it] 6 LETTERS NAME + TOP 12 SCORES
 
 DISCARDED (can be done later if there is time)
 - create difficulty selection menu
