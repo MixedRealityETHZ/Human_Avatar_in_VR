@@ -152,9 +152,16 @@ public class NoteMovementController : MonoBehaviour
     /// </summary>
     void FinishScene()
     {
-        OnSongComplete?.Invoke();
-        //Debug.Log($"Final Score: {currentScore:F2} / 100000");
-        //Debug.Log($"Max Combo: {maxCombo}");
+        string name = FindObjectOfType<MidiNoteSpawner>().getSongName();
+        int score = FindObjectOfType<NoteInputDetector>().getScore();
+        int combo = FindObjectOfType<NoteInputDetector>().getCombo();
+
+        GameManager.Instance.SetSessionData(name, score, combo);
+
+        if (GameManager.Instance.IsTopScore())
+        {
+            ScoreManager.Instance.AddScore(name, score, combo);
+        }
 
         FindObjectOfType<LevelLoader>().LoadIndexLevel(nextScene);
     }

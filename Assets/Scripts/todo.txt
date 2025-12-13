@@ -4,7 +4,7 @@
 - add leaderboard 
 
 11/12/2025
-- add score screen after level is over !! [working on it]
+- add score screen after level is over !! [working on it] 6 LETTERS NAME + TOP 12 SCORES
 - add leaderboard name input [working on it]
 - change how buttons are pressed (point and click)
 

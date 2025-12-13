@@ -23,6 +23,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MySweetBanana.unity
     guid: 4b450c42c7dbf724eb4d9d1ea098eddd
+  - enabled: 1
+    path: Assets/Scenes/ScoreScreen.unity
+    guid: 1388f42a2e06f8d4cb9d6cfd17d27090
+  - enabled: 1
+    path: Assets/Scenes/Leaderboard.unity
+    guid: 2f1b62dd0c6b1464abe3f86bf101aba5
   m_configObjects:
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 6c0d0aea67354764fb0fc977f4f6a405,
       type: 2}
