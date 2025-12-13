@@ -28,6 +28,9 @@ EditorBuildSettings:
     guid: 1388f42a2e06f8d4cb9d6cfd17d27090
   - enabled: 1
     path: Assets/Scenes/Leaderboard.unity
+    guid: fc167232c9ca4824394900d12b0dc64d
+  - enabled: 1
+    path: Assets/Scenes/Tutorial.unity
     guid: 2f1b62dd0c6b1464abe3f86bf101aba5
   m_configObjects:
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 6c0d0aea67354764fb0fc977f4f6a405,
