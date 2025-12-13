@@ -1649,7 +1649,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 6}
-  m_SizeDelta: {x: 533.18, y: 100}
+  m_SizeDelta: {x: 581, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1912704239
 MonoBehaviour:
@@ -1673,7 +1673,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Choose your song and start playing! Notes will start falling down. \nTo
     catch them, move your controller like you're beating a drum. \nTap for short
-    notes, hold for long notes.\nStay on beat for a better score!"
+    notes, hold for long notes.\nStay on beat for a better score!\nTo restart a level,
+    press either grip button."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1fe041e13bb254e44ae3849c8533e12f, type: 2}
   m_sharedMaterial: {fileID: -9005111809149864018, guid: 1fe041e13bb254e44ae3849c8533e12f,
