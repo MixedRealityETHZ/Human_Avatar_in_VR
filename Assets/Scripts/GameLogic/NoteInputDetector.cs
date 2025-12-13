@@ -407,7 +407,7 @@ public class NoteInputDetector : MonoBehaviour
         //float ratio = totalNotes > 0 ? (float)currentCombo / totalNotes : 0f;
         //float hue = ratio * 127f;
 
-        //// convert hue to Color, Unity wants 0–1 range
+        //// convert hue to Color, Unity wants 0? range
         //Color newColor = Color.HSVToRGB(hue / 127f, 1f, 1f);
         //comboTMP.color = newColor;
     }

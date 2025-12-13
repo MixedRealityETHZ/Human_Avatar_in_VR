@@ -17,7 +17,7 @@ public class RadialSelection : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private AnimationController animationController;
-    [SerializeField] private MonoBehaviour textureController; // (TextureController when implemented)
+    [SerializeField] private MaterialController textureController;
     public GameObject radialPrefab;
     public Transform radialPartCanvas;
 
@@ -40,7 +40,7 @@ public class RadialSelection : MonoBehaviour
     public TMP_FontAsset font;
 
     private int selectedIndex = -1;
-    private int itemNum = 8;
+    private int itemNum = 0;
     private List<GameObject> spawnedItems = new List<GameObject>();
     private List<GameObject> spawnedTexts = new List<GameObject>();
 
@@ -58,6 +58,33 @@ public class RadialSelection : MonoBehaviour
             audioSource = gameObject.AddComponent<AudioSource>();
             audioSource.playOnAwake = false;
             audioSource.spatialBlend = 0f;
+        }
+
+        UpdateItemCount();
+    }
+
+    private int GetItemCount()
+    {
+        if (handSide == HandSide.Left)
+        {
+            return animationController != null ? animationController.GetAnimationCount() : 0;
+        }
+        else
+        {
+            return textureController != null ? textureController.GetMaterialCount() : 0;
+        }
+    }
+
+    private void UpdateItemCount()
+    {
+        itemNum = GetItemCount();
+        if (itemNum == 0)
+        {
+            Debug.LogWarning($"[{handSide}] Item count is 0! Make sure the controller has items assigned.");
+        }
+        else
+        {
+            Debug.Log($"[{handSide}] RadialSelection initialized with {itemNum} items");
         }
     }
 
@@ -147,6 +174,9 @@ public class RadialSelection : MonoBehaviour
 
     public void SpawnRadialPart()
     {
+        // Update item count in case it changed
+        UpdateItemCount();
+
         foreach (var item in spawnedItems)
         {
             Destroy(item);
@@ -260,14 +290,14 @@ public class RadialSelection : MonoBehaviour
 
         if (inputDir.sqrMagnitude > 0.1f)
         {
-            // angle of input direction (0° = right, 90° = up)
+            // angle of input direction (0ï¿½ = right, 90ï¿½ = up)
             float angle = Mathf.Atan2(inputDir.x, inputDir.y) * Mathf.Rad2Deg;
             if (angle < 0) angle += 360f;
 
             float anglePerItem = 360f / itemNum;
             int index = Mathf.RoundToInt(angle / anglePerItem) % itemNum;
 
-            Debug.Log($"[{handSide}] InputDir: {inputDir}, Angle: {angle:F1}°, Index: {index}");
+            Debug.Log($"[{handSide}] InputDir: {inputDir}, Angle: {angle:F1}ï¿½, Index: {index}");
 
             if (index != selectedIndex)
             {
@@ -360,13 +390,11 @@ public class RadialSelection : MonoBehaviour
         {
             if (textureController != null)
             {
-                // when TextureController is implemented, call:
-                // ((TextureController)textureController).SelectTexture(index);
-                Debug.Log($"[Right] SelectTexture called with index: {index} (TextureController found but SelectTexture not yet implemented)");
+                textureController.SelectMaterial(index);
             }
             else
             {
-                Debug.Log($"[Right] SelectTexture called with index: {index} (TextureController reference is missing)");
+                Debug.LogWarning("[Right] MaterialController reference is missing!");
             }
         }
     }

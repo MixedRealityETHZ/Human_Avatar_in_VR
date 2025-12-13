@@ -15,6 +15,7 @@ public class AnimationController : MonoBehaviour
     [SerializeField] private bool resetPositionOnChange = true;
 
     private string currentMotion;
+    private Transform pelvisTransform;
 
     void Start()
     {
@@ -24,12 +25,36 @@ public class AnimationController : MonoBehaviour
             bestAnimations.Add(null);
         }
 
-        // store initial position and rotation
-        if (smplxModel != null)
+        // find the pelvis transform (the actual root joint of the SMPLX model)
+        if (smplxModel != null && smplxModel.smplxRoot != null)
         {
-            initialPosition = smplxModel.transform.position;
-            initialRotation = smplxModel.transform.rotation;
+            pelvisTransform = FindPelvisTransform(smplxModel.smplxRoot);
+
+            if (pelvisTransform != null)
+            {
+                initialPosition = pelvisTransform.position;
+                initialRotation = pelvisTransform.rotation;
+                Debug.Log($"[AnimationController] Captured initial position from pelvis: {initialPosition}");
+            }
+            else
+            {
+                Debug.LogWarning("[AnimationController] Could not find pelvis transform!");
+            }
         }
+    }
+
+    private Transform FindPelvisTransform(Transform root)
+    {
+        // Search for the pelvis joint in the hierarchy
+        Transform[] allTransforms = root.GetComponentsInChildren<Transform>();
+        foreach (Transform t in allTransforms)
+        {
+            if (t.name == "pelvis")
+            {
+                return t;
+            }
+        }
+        return null;
     }
 
     // called by RadialSelection.ConfirmSelection(index)
@@ -71,11 +96,11 @@ public class AnimationController : MonoBehaviour
         Debug.Log($"ChangeAnimation called: {motionJsonFile.name}");
 
         // reset position and rotation to initial values
-        if (resetPositionOnChange)
+        if (resetPositionOnChange && pelvisTransform != null)
         {
-            smplxModel.transform.position = initialPosition;
-            smplxModel.transform.rotation = initialRotation;
-            Debug.Log($"Reset model to initial position: {initialPosition}");
+            pelvisTransform.position = initialPosition;
+            pelvisTransform.rotation = initialRotation;
+            Debug.Log($"Reset pelvis to initial position: {initialPosition}");
         }
 
         currentMotion = motionJsonFile.name;
@@ -116,5 +141,34 @@ public class AnimationController : MonoBehaviour
     public string GetCurrentMotion()
     {
         return currentMotion;
+    }
+
+    public int GetAnimationCount()
+    {
+        return bestAnimations.Count;
+    }
+
+    // Reload the current animation from the beginning and reset position
+    public void ReloadCurrentAnimation()
+    {
+        if (smplxModel == null || smplxModel.motionJsonFile == null)
+        {
+            Debug.LogWarning("[AnimationController] Cannot reload - no animation loaded");
+            return;
+        }
+
+        Debug.Log($"[AnimationController] Reloading current animation: {smplxModel.motionJsonFile.name}");
+
+        // Reset position to initial
+        if (pelvisTransform != null)
+        {
+            pelvisTransform.position = initialPosition;
+            pelvisTransform.rotation = initialRotation;
+            Debug.Log($"[AnimationController] Reset pelvis to initial position: {initialPosition}");
+        }
+
+        // Reload the animation from frame 0
+        smplxModel.LoadMotionData(smplxModel.motionJsonFile.text);
+        smplxModel.Play();
     }
 }
