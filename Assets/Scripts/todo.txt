@@ -22,7 +22,7 @@ Stage 3 / STAY
 
 Report
 - ux experience
-- first we used A/Y buttons for rythm, then inner trigger, but users didnt like them, so we used trigger button and everyone loved it
+- first we used A/Y buttons for rythm, then grip button, but users didnt like them, so we used trigger button and everyone liked it more, but preferrred arms movement
 - we asked users which songs they preferred among a list of songs and ended up with these 3
 - we asked users which characters they wanted to see in the game and chose these 5
 - and dances too
