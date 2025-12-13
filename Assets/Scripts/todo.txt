@@ -1,8 +1,15 @@
-Time-intensive
-- add score screen after level is over !!
-- add leaderboard / name input
-- change how buttons are pressed (point and click)
+10/12/2025
+- add pause button / pause screen
 - add tutorial
+- add leaderboard 
+
+11/12/2025
+- add score screen after level is over !! [working on it]
+- add leaderboard name input [working on it]
+- change how buttons are pressed (point and click)
+
+12/12/2025
+- completely change game logic
 
 IDK
 - smoother note movement?
