@@ -1112,9 +1112,9 @@ MonoBehaviour:
   comboAnimationDuration: 1
   delayBetweenElements: 1
   useTestValues: 0
-  testScore: 100000
-  testCombo: 125
-  testShowNewRecord: 1
+  testScore: 0
+  testCombo: 0
+  testShowNewRecord: 0
 --- !u!4 &614874510
 Transform:
   m_ObjectHideFlags: 0

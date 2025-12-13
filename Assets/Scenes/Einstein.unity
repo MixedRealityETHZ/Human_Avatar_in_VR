@@ -1221,7 +1221,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71b9a54f1f73f954ebb1aa56e38d6a4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  selectedSongName: EinsteinEasy
+  selectedSongName: Einstein
   noteSprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b,
     type: 3}
   normalNoteColor: {r: 1, g: 0.71985424, b: 0, a: 1}
@@ -1374,7 +1374,7 @@ MonoBehaviour:
   startDelay: 0.5
   audioSource: {fileID: 453386431}
   doneSequence: {fileID: 1227861828}
-  nextScene: 1
+  nextScene: 6
 --- !u!114 &453386433
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1423,9 +1423,9 @@ MonoBehaviour:
   comboPoints: {fileID: 1260133345}
   sound: {fileID: 8300000, guid: 9003981aff0105e4ab9d24b1d939b509, type: 3}
   rightHandAura: {fileID: 1855945623}
+  rightHandAuraBlue: {fileID: 0}
   leftHandAura: {fileID: 1598677445}
-  rightHandAuraAnimator: {fileID: 1855945625}
-  leftHandAuraAnimator: {fileID: 1598677447}
+  leftHandAuraBlue: {fileID: 0}
   auraDuration: 0.17
   comboParticles: {fileID: 1784760535}
 --- !u!1 &513580405
