@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class MidiNoteSpawner : MonoBehaviour
 {
     [Header("Song Selection")]
-    public string selectedSongName = "MySweetBananaEasy";
+    public string selectedSongName = "MySweetBanana";
 
     [Header("Visual Settings")]
     public Sprite noteSprite;
@@ -53,6 +53,10 @@ public class MidiNoteSpawner : MonoBehaviour
         GenerateNoteObjects();
     }
 
+    public string getSongName()
+    {
+        return selectedSongName;
+    }
     /// <summary>
     /// Loads the selected song from MidiLibrary and parses it
     /// </summary>

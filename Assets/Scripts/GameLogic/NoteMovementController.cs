@@ -141,29 +141,39 @@ public class NoteMovementController : MonoBehaviour
         }
 
         currentPhase = GamePhase.Finished;
-        OnSongComplete?.Invoke();
-        //FinishScene();
-        FindObjectOfType<LevelLoader>().LoadIndexLevel(nextScene);
+        //OnSongComplete?.Invoke();
+        FinishScene();
+        //FindObjectOfType<LevelLoader>().LoadIndexLevel(nextScene);
     }
 
     /// <summary>
     /// Called when the song sequence is complete
     /// Can be extended to handle scene transitions, scoring screens, etc.
     /// </summary>
-    //void FinishScene()
-    //{
-    //    //Debug.Log("FinishScene called - Song has ended");
-    //    LevelLoader.LoadIndexLevel(1);
-    //}
+    void FinishScene()
+    {
+        string name = FindObjectOfType<MidiNoteSpawner>().getSongName();
+        int score = FindObjectOfType<NoteInputDetector>().getScore();
+        int combo = FindObjectOfType<NoteInputDetector>().getCombo();
+
+        GameManager.Instance.SetSessionData(name, score, combo);
+
+        if (GameManager.Instance.IsTopScore())
+        {
+            ScoreManager.Instance.AddScore(name, score, combo);
+        }
+
+        FindObjectOfType<LevelLoader>().LoadIndexLevel(nextScene);
+    }
 
     /// <summary>
     /// Example method for loading next scene after delay
     /// </summary>
-    IEnumerator LoadNextSceneAfterDelay(float delay)
-    {
-        yield return new WaitForSeconds(delay);
-        // UnityEngine.SceneManagement.SceneManager.LoadScene("MenuScene");
-    }
+    //IEnumerator LoadNextSceneAfterDelay(float delay)
+    //{
+    //    yield return new WaitForSeconds(delay);
+    //    // UnityEngine.SceneManagement.SceneManager.LoadScene("MenuScene");
+    //}
 
     /// <summary>
     /// Public method to pause the game
