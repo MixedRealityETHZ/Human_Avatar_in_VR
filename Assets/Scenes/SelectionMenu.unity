@@ -3841,6 +3841,14 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 801339912}
+    - targetCorrespondingSourceObject: {fileID: 5432300246426234243, guid: 2db67f06890465d4181d27383a6ad7c1,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 801339916}
+    - targetCorrespondingSourceObject: {fileID: 9100497275860263384, guid: 2db67f06890465d4181d27383a6ad7c1,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 801339915}
   m_SourcePrefab: {fileID: 100100000, guid: 2db67f06890465d4181d27383a6ad7c1, type: 3}
 --- !u!20 &801339910 stripped
 Camera:
@@ -3867,6 +3875,54 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hueSpeed: 0.02
+--- !u!1 &801339913 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9100497275860263384, guid: 2db67f06890465d4181d27383a6ad7c1,
+    type: 3}
+  m_PrefabInstance: {fileID: 801339909}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &801339914 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5432300246426234243, guid: 2db67f06890465d4181d27383a6ad7c1,
+    type: 3}
+  m_PrefabInstance: {fileID: 801339909}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &801339915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 801339913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 882052f79ad80cb49a9e9a8096af7660, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  handSide: 0
+  selectStrength: 0.3
+  selectDuration: 0.1
+  hapticsOnHover: 1
+  hoverStrength: 0.1
+  hoverDuration: 0.05
+--- !u!114 &801339916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 801339914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 882052f79ad80cb49a9e9a8096af7660, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  handSide: 1
+  selectStrength: 0.3
+  selectDuration: 0.1
+  hapticsOnHover: 1
+  hoverStrength: 0.1
+  hoverDuration: 0.05
 --- !u!1 &822584873
 GameObject:
   m_ObjectHideFlags: 0
