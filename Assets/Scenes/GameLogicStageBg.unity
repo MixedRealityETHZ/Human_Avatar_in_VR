@@ -10285,7 +10285,11 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+<<<<<<< HEAD
 --- !u!1001 &7271062147906241253
+=======
+--- !u!1001 &8314854641367095953
+>>>>>>> adf9ea4 (Modified the Background)
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -10293,57 +10297,106 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+<<<<<<< HEAD
     - target: {fileID: 1578844834780416597, guid: 8d79943da5f61ef41bca2e379d5150dc,
+=======
+    - target: {fileID: 4052976220579759599, guid: 9c5860297dd784b968a4629f0ecbc133,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: be21b2afd42f2473fb728c1eeb00de37, type: 2}
+    - target: {fileID: 5640490231941946759, guid: 9c5860297dd784b968a4629f0ecbc133,
+>>>>>>> adf9ea4 (Modified the Background)
         type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.85
       objectReference: {fileID: 0}
+<<<<<<< HEAD
     - target: {fileID: 1578844834780416597, guid: 8d79943da5f61ef41bca2e379d5150dc,
+=======
+    - target: {fileID: 5640490231941946759, guid: 9c5860297dd784b968a4629f0ecbc133,
+>>>>>>> adf9ea4 (Modified the Background)
         type: 3}
       propertyPath: m_LocalPosition.y
       value: -1.75
       objectReference: {fileID: 0}
+<<<<<<< HEAD
     - target: {fileID: 1578844834780416597, guid: 8d79943da5f61ef41bca2e379d5150dc,
+=======
+    - target: {fileID: 5640490231941946759, guid: 9c5860297dd784b968a4629f0ecbc133,
+>>>>>>> adf9ea4 (Modified the Background)
         type: 3}
       propertyPath: m_LocalPosition.z
       value: -4
       objectReference: {fileID: 0}
+<<<<<<< HEAD
     - target: {fileID: 1578844834780416597, guid: 8d79943da5f61ef41bca2e379d5150dc,
+=======
+    - target: {fileID: 5640490231941946759, guid: 9c5860297dd784b968a4629f0ecbc133,
+>>>>>>> adf9ea4 (Modified the Background)
         type: 3}
       propertyPath: m_LocalRotation.w
       value: 0
       objectReference: {fileID: 0}
+<<<<<<< HEAD
     - target: {fileID: 1578844834780416597, guid: 8d79943da5f61ef41bca2e379d5150dc,
+=======
+    - target: {fileID: 5640490231941946759, guid: 9c5860297dd784b968a4629f0ecbc133,
+>>>>>>> adf9ea4 (Modified the Background)
         type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
+<<<<<<< HEAD
     - target: {fileID: 1578844834780416597, guid: 8d79943da5f61ef41bca2e379d5150dc,
+=======
+    - target: {fileID: 5640490231941946759, guid: 9c5860297dd784b968a4629f0ecbc133,
+>>>>>>> adf9ea4 (Modified the Background)
         type: 3}
       propertyPath: m_LocalRotation.y
       value: 1
       objectReference: {fileID: 0}
+<<<<<<< HEAD
     - target: {fileID: 1578844834780416597, guid: 8d79943da5f61ef41bca2e379d5150dc,
+=======
+    - target: {fileID: 5640490231941946759, guid: 9c5860297dd784b968a4629f0ecbc133,
+>>>>>>> adf9ea4 (Modified the Background)
         type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
+<<<<<<< HEAD
     - target: {fileID: 1578844834780416597, guid: 8d79943da5f61ef41bca2e379d5150dc,
+=======
+    - target: {fileID: 5640490231941946759, guid: 9c5860297dd784b968a4629f0ecbc133,
+>>>>>>> adf9ea4 (Modified the Background)
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
+<<<<<<< HEAD
     - target: {fileID: 1578844834780416597, guid: 8d79943da5f61ef41bca2e379d5150dc,
+=======
+    - target: {fileID: 5640490231941946759, guid: 9c5860297dd784b968a4629f0ecbc133,
+>>>>>>> adf9ea4 (Modified the Background)
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 180
       objectReference: {fileID: 0}
+<<<<<<< HEAD
     - target: {fileID: 1578844834780416597, guid: 8d79943da5f61ef41bca2e379d5150dc,
+=======
+    - target: {fileID: 5640490231941946759, guid: 9c5860297dd784b968a4629f0ecbc133,
+>>>>>>> adf9ea4 (Modified the Background)
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+<<<<<<< HEAD
     - target: {fileID: 2731815943656555094, guid: 8d79943da5f61ef41bca2e379d5150dc,
+=======
+    - target: {fileID: 9099374443986949508, guid: 9c5860297dd784b968a4629f0ecbc133,
+>>>>>>> adf9ea4 (Modified the Background)
         type: 3}
       propertyPath: m_Name
       value: concert
@@ -10352,7 +10405,11 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
+<<<<<<< HEAD
   m_SourcePrefab: {fileID: 100100000, guid: 8d79943da5f61ef41bca2e379d5150dc, type: 3}
+=======
+  m_SourcePrefab: {fileID: 100100000, guid: 9c5860297dd784b968a4629f0ecbc133, type: 3}
+>>>>>>> adf9ea4 (Modified the Background)
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -10366,4 +10423,8 @@ SceneRoots:
   - {fileID: 453386430}
   - {fileID: 1924085965}
   - {fileID: 1784760533}
+<<<<<<< HEAD
   - {fileID: 7271062147906241253}
+=======
+  - {fileID: 8314854641367095953}
+>>>>>>> adf9ea4 (Modified the Background)
