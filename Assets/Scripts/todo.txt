@@ -1,8 +1,6 @@
-Time-intensive
-- add score screen after level is over !!
-- add leaderboard / name input
+- add pause button / pause screen
 - change how buttons are pressed (point and click)
-- add tutorial
+- completely change game logic
 
 IDK
 - smoother note movement?
@@ -24,7 +22,7 @@ Stage 3 / STAY
 
 Report
 - ux experience
-- first we used A/Y buttons for rythm, then inner trigger, but users didnt like them, so we used trigger button and everyone loved it
+- first we used A/Y buttons for rythm, then grip button, but users didnt like them, so we used trigger button and everyone liked it more, but preferrred arms movement
 - we asked users which songs they preferred among a list of songs and ended up with these 3
 - we asked users which characters they wanted to see in the game and chose these 5
 - and dances too
@@ -69,7 +67,10 @@ countdown and notes go through the stage whatever
 - add button in selection menu to go back to main menu
 - add restart button
 - improve aura for long notes !!
-
+- add leaderboard 
+- add leaderboard name input [working on it]
+- add score screen after level is over !! [working on it] 6 LETTERS NAME + TOP 12 SCORES
+- add tutorial
 
 DISCARDED (can be done later if there is time)
 - create difficulty selection menu

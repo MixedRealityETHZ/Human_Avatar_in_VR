@@ -188,6 +188,16 @@ public class ButtonBasedNoteInputDetector : MonoBehaviour
         Debug.Log($"Accuracy: {(currentScore / 1000f):F2}%");
     }
 
+    public int getScore()
+    {
+        return (int) currentScore;
+    }
+
+    public int getCombo()
+    {
+        return maxCombo;
+    }
+
     /// <summary>
     /// PUBLIC METHOD: Called by right hand pressable button for SHORT NOTES ONLY
     /// Attach this to the On Clicked() event of the pressable button

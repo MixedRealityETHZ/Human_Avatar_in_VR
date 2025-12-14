@@ -189,7 +189,16 @@ public class NoteInputDetector : MonoBehaviour
         Debug.Log($"Notes Hit: {notesHit} / {totalNotes}");
         Debug.Log($"Accuracy: {(currentScore / 1000f):F2}%");
     }
+    
+    public int getScore()
+    {
+        return (int) currentScore;
+    }
 
+    public int getCombo()
+    {
+        return maxCombo;
+    }
 
     /// <summary>
     /// Handle input for a specific hand

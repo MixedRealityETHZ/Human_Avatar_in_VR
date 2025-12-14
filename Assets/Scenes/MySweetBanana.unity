@@ -1219,7 +1219,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71b9a54f1f73f954ebb1aa56e38d6a4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  selectedSongName: MySweetBananaMedium
+  selectedSongName: MySweetBanana
   noteSprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b,
     type: 3}
   normalNoteColor: {r: 1, g: 0.71985424, b: 0, a: 1}
@@ -1372,7 +1372,7 @@ MonoBehaviour:
   startDelay: 0.5
   audioSource: {fileID: 453386431}
   doneSequence: {fileID: 1227861828}
-  nextScene: 1
+  nextScene: 6
 --- !u!114 &453386433
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1396,7 +1396,6 @@ MonoBehaviour:
   leftHandAudio: {fileID: 1766275634}
   feedbackManager: {fileID: 453386434}
   scoreText: {fileID: 1866333786}
-  comboText: {fileID: 1260133345}
 --- !u!114 &453386434
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1418,12 +1417,15 @@ MonoBehaviour:
   - {fileID: 715654268}
   - {fileID: 696354004}
   textDisplayDuration: 0.3
+  comboText: {fileID: 0}
+  comboPoints: {fileID: 0}
   sound: {fileID: 8300000, guid: 9003981aff0105e4ab9d24b1d939b509, type: 3}
   rightHandAura: {fileID: 0}
+  rightHandAuraBlue: {fileID: 0}
   leftHandAura: {fileID: 0}
-  rightHandAuraAnimator: {fileID: 0}
-  leftHandAuraAnimator: {fileID: 0}
+  leftHandAuraBlue: {fileID: 0}
   auraDuration: 0.3
+  comboParticles: {fileID: 0}
 --- !u!1 &513580405
 GameObject:
   m_ObjectHideFlags: 0
