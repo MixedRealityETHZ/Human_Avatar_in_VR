@@ -1257,7 +1257,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71b9a54f1f73f954ebb1aa56e38d6a4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  selectedSongName: EinsteinEasy
+  selectedSongName: Einstein
   noteSprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b,
     type: 3}
   normalNoteColor: {r: 1, g: 0.71985424, b: 0, a: 1}

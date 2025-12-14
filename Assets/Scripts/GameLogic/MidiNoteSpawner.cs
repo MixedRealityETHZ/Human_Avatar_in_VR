@@ -153,16 +153,19 @@ public class MidiNoteSpawner : MonoBehaviour
         {
             MidiNote note = notes[i];
             float noteY = startY + (noteDirection * (note.StartTime / timePerUnit) * distanceUnit);
-            bool isLongNote = note.Duration > minNoteDuration * 1.5f;
 
-            if (isLongNote)
-            {
-                CreateLongNote(note, container, xOffset, noteY, handName, i, note.Duration / timePerUnit);
-            }
-            else
-            {
-                CreateSimpleNote(note, container, xOffset, noteY, handName, i);
-            }
+            CreateSimpleNote(note, container, xOffset, noteY, handName, i);
+
+            //bool isLongNote = note.Duration > minNoteDuration * 1.5f;
+
+            //if (isLongNote)
+            //{
+            //    CreateLongNote(note, container, xOffset, noteY, handName, i, note.Duration / timePerUnit);
+            //}
+            //else
+            //{
+            //    CreateSimpleNote(note, container, xOffset, noteY, handName, i);
+            //}
         }
     }
 
