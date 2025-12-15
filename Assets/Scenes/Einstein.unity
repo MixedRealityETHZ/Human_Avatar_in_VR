@@ -947,6 +947,14 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2351505567455720332, guid: 2db67f06890465d4181d27383a6ad7c1,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 825420885}
+    - targetCorrespondingSourceObject: {fileID: 2351505567455720332, guid: 2db67f06890465d4181d27383a6ad7c1,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2119367033}
     - targetCorrespondingSourceObject: {fileID: 5769779419222680683, guid: 2db67f06890465d4181d27383a6ad7c1,
         type: 3}
       insertIndex: -1
@@ -972,6 +980,12 @@ Transform:
 --- !u!4 &318748384 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5769779419222680683, guid: 2db67f06890465d4181d27383a6ad7c1,
+    type: 3}
+  m_PrefabInstance: {fileID: 318748381}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &318748385 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2351505567455720332, guid: 2db67f06890465d4181d27383a6ad7c1,
     type: 3}
   m_PrefabInstance: {fileID: 318748381}
   m_PrefabAsset: {fileID: 0}
@@ -1484,13 +1498,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   aButton:
-    enabled: 0
-    function: 0
+    enabled: 1
+    function: 5
     targetObject: {fileID: 0}
     levelIndex: 0
   bButton:
-    enabled: 0
-    function: 0
+    enabled: 1
+    function: 5
     targetObject: {fileID: 0}
     levelIndex: 0
   xButton:
@@ -1514,12 +1528,12 @@ MonoBehaviour:
     targetObject: {fileID: 0}
     levelIndex: 0
   rightGrip:
-    enabled: 1
+    enabled: 0
     function: 5
     targetObject: {fileID: 0}
     levelIndex: 0
   leftGrip:
-    enabled: 1
+    enabled: 0
     function: 5
     targetObject: {fileID: 0}
     levelIndex: 0
@@ -2619,7 +2633,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 318748385}
     m_Modifications:
     - target: {fileID: 1963561307345040800, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
@@ -2684,17 +2698,17 @@ PrefabInstance:
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.4
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.05
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -4
+      value: 0.084724426
       objectReference: {fileID: 0}
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
@@ -2709,12 +2723,12 @@ PrefabInstance:
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
@@ -2766,6 +2780,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 05b6a9dff71e6224982f4d56166f710f, type: 3}
+--- !u!4 &825420885 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
+    type: 3}
+  m_PrefabInstance: {fileID: 825420884}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &894385873
 GameObject:
   m_ObjectHideFlags: 0
@@ -11294,7 +11314,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 318748385}
     m_Modifications:
     - target: {fileID: 1963561307345040800, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
@@ -11359,17 +11379,17 @@ PrefabInstance:
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.4
+      value: -0.3
       objectReference: {fileID: 0}
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.05
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -4
+      value: 0.084724426
       objectReference: {fileID: 0}
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
@@ -11384,12 +11404,12 @@ PrefabInstance:
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
@@ -11441,6 +11461,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 05b6a9dff71e6224982f4d56166f710f, type: 3}
+--- !u!4 &2119367033 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
+    type: 3}
+  m_PrefabInstance: {fileID: 2119367032}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -11457,5 +11483,3 @@ SceneRoots:
   - {fileID: 1924085965}
   - {fileID: 1784760533}
   - {fileID: 1448501174}
-  - {fileID: 825420884}
-  - {fileID: 2119367032}

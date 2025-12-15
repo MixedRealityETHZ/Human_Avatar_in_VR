@@ -1516,13 +1516,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   aButton:
-    enabled: 0
-    function: 0
+    enabled: 1
+    function: 5
     targetObject: {fileID: 0}
     levelIndex: 0
   bButton:
-    enabled: 0
-    function: 0
+    enabled: 1
+    function: 5
     targetObject: {fileID: 0}
     levelIndex: 0
   xButton:
@@ -1546,12 +1546,12 @@ MonoBehaviour:
     targetObject: {fileID: 0}
     levelIndex: 0
   rightGrip:
-    enabled: 1
+    enabled: 0
     function: 5
     targetObject: {fileID: 0}
     levelIndex: 0
   leftGrip:
-    enabled: 1
+    enabled: 0
     function: 5
     targetObject: {fileID: 0}
     levelIndex: 0
@@ -2716,12 +2716,12 @@ PrefabInstance:
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.4
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.05
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
@@ -11518,12 +11518,12 @@ PrefabInstance:
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.4
+      value: -0.3
       objectReference: {fileID: 0}
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.05
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 1963561307345040812, guid: 05b6a9dff71e6224982f4d56166f710f,
         type: 3}
