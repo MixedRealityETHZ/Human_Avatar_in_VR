@@ -17,9 +17,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Einstein.unity
     guid: a6200de1f0a92f64095033468ace7cdd
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Einstein2.unity
     guid: 43340db613074bc44a76d60c792da8bc
+  - enabled: 1
+    path: Assets/Scenes/Banana.unity
+    guid: 2fe564d7f57284fd4bc119c8c2466962
   - enabled: 0
     path: Assets/Scenes/Elsa.unity
     guid: 373a56e6fcb8c4a99bc7d06fe523e1ff
