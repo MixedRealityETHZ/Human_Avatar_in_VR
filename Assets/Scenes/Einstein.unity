@@ -3696,6 +3696,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 576774454490286539, guid: 71a5c2328251d6e4ca54682725bdc2ab,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 293268d73f66f4e9c8f00b9c3bfc538a, type: 2}
     - target: {fileID: 2071601870271316052, guid: 71a5c2328251d6e4ca54682725bdc2ab,
         type: 3}
       propertyPath: m_IsActive
@@ -3766,6 +3771,11 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7153498752440883020, guid: 71a5c2328251d6e4ca54682725bdc2ab,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 293268d73f66f4e9c8f00b9c3bfc538a, type: 2}
     - target: {fileID: 7795088017304827072, guid: 71a5c2328251d6e4ca54682725bdc2ab,
         type: 3}
       propertyPath: m_Name
