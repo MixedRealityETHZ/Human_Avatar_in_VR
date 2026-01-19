@@ -58,8 +58,6 @@ public class AMASSMotionPlayer : MonoBehaviour
     // Public property to check playing state
     public bool IsPlaying => isPlaying;
 
-    // SMPL-X body joint names with left/right SWAPPED for Unity compatibility
-    // Array index matches AMASS data index, but names are swapped left<->right
     private readonly string[] BODY_JOINT_NAMES = new string[]
     {
         "pelvis",           // 0 - Root
@@ -86,7 +84,6 @@ public class AMASSMotionPlayer : MonoBehaviour
         "right_wrist"       // 21
     };
 
-    // SMPL-X hand joint names (15 joints per hand) - REVERSED ORDER
     private readonly string[] LEFT_HAND_JOINT_NAMES = new string[]
     {
         "left_index1", "left_index2", "left_index3",
@@ -167,7 +164,7 @@ public class AMASSMotionPlayer : MonoBehaviour
             // Build joint mapping
             BuildJointMap();
 
-            // Verify we found the necessary joints
+            // Verify the necessary joints are found
             int foundBodyJoints = 0;
             foreach (var joint in BODY_JOINT_NAMES)
             {
@@ -198,9 +195,6 @@ public class AMASSMotionPlayer : MonoBehaviour
     private MotionDataParsed ParseMotionJson(string json)
     {
         var data = new MotionDataParsed();
-
-        // Use MiniJSON or SimpleJSON if available, or parse manually
-        // For now, using a simple string-based parser
         var dict = MiniJSON.Json.Deserialize(json) as Dictionary<string, object>;
 
         if (dict == null)
@@ -271,6 +265,7 @@ public class AMASSMotionPlayer : MonoBehaviour
         }
 
         // Map hand joints if we're animating hands
+        // Hands cannot be animated properly even after trying multiple fixes
         if (animateHands)
         {
             foreach (string jointName in LEFT_HAND_JOINT_NAMES)
@@ -461,7 +456,7 @@ public class AMASSMotionPlayer : MonoBehaviour
         if (applyTranslation && motionData.trans != null && frameIndex < motionData.trans.Length)
         {
             Vector3 translation = new Vector3(
-                -(motionData.trans[frameIndex][0] - motionData.trans[0][0]), // Invert X for Unity coordinate system
+                -(motionData.trans[frameIndex][0] - motionData.trans[0][0]), // invert X for Unity coordinate system
                 (motionData.trans[frameIndex][1] - motionData.trans[0][1]),
                 (motionData.trans[frameIndex][2] - motionData.trans[0][2])
             );
@@ -562,7 +557,6 @@ public class AMASSMotionPlayer : MonoBehaviour
             if (!jointMap.ContainsKey(jointName) || jointMap[jointName] == null)
                 continue;
 
-            // No swapping needed - array names are already swapped
             int poseIndex = (i - 1) * 3;
             if (poseIndex + 2 >= motionData.body_pose[frameIndex].Length)
                 continue;
