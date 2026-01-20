@@ -52,9 +52,6 @@ public class MaterialController : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Change the material by index. Can be called from UI buttons or radial selection.
-    /// </summary>
     public void SelectMaterial(int index)
     {
         // Ensure renderer is initialized
@@ -81,9 +78,6 @@ public class MaterialController : MonoBehaviour
         ApplyMaterial(index);
     }
 
-    /// <summary>
-    /// Apply the material at the given index to the SMPLX model
-    /// </summary>
     private void ApplyMaterial(int index)
     {
         if (meshRenderer == null)
@@ -119,9 +113,6 @@ public class MaterialController : MonoBehaviour
         currentMaterialIndex = index;
     }
 
-    /// <summary>
-    /// Cycle to the next material in the list
-    /// </summary>
     public void NextMaterial()
     {
         if (availableMaterials.Count == 0) return;
@@ -130,9 +121,6 @@ public class MaterialController : MonoBehaviour
         SelectMaterial(nextIndex);
     }
 
-    /// <summary>
-    /// Cycle to the previous material in the list
-    /// </summary>
     public void PreviousMaterial()
     {
         if (availableMaterials.Count == 0) return;

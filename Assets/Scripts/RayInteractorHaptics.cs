@@ -4,7 +4,7 @@ using UnityEngine.XR.Interaction.Toolkit;
 using System.Collections.Generic;
 
 /// <summary>
-/// Attach this to your XR Ray Interactor GameObject.
+/// Attach this to XR Ray Interactor GameObject.
 /// Automatically sends haptic feedback when selecting interactable objects.
 /// </summary>
 public class RayInteractorHaptics : MonoBehaviour
@@ -89,7 +89,6 @@ public class RayInteractorHaptics : MonoBehaviour
 
     /// <summary>
     /// Manually trigger haptic feedback with custom parameters.
-    /// Can be called from other scripts or events.
     /// </summary>
     public void TriggerHaptic(float strength, float duration)
     {
