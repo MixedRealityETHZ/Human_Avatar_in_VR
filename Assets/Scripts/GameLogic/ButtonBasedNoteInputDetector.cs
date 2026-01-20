@@ -8,6 +8,7 @@ using CommonUsages = UnityEngine.XR.CommonUsages;
 
 /// <summary>
 /// Note input detector using pressable buttons for short notes and triggers for long notes
+/// Update: LONG NOTES ARE REMOVED 
 /// </summary>
 public class ButtonBasedNoteInputDetector : MonoBehaviour
 {
@@ -160,9 +161,6 @@ public class ButtonBasedNoteInputDetector : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Calculate how many note units a long note is worth
-    /// </summary>
     int CalculateLongNoteUnits(NoteData noteData)
     {
         Transform endNote = noteData.transform.Find("EndNote");
@@ -256,6 +254,7 @@ public class ButtonBasedNoteInputDetector : MonoBehaviour
 
     /// <summary>
     /// Handle trigger input for long notes only
+    /// Update: LONG NOTES ARE REMOVED
     /// </summary>
     void HandleLongNoteInput(Hand hand)
     {
@@ -321,6 +320,7 @@ public class ButtonBasedNoteInputDetector : MonoBehaviour
 
     /// <summary>
     /// Process a successful long note hit
+    /// Update: LONG NOTES ARE REMOVED
     /// </summary>
     void ProcessLongNoteHit(NoteData note, HitQuality quality, Hand hand)
     {
