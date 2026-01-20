@@ -8,6 +8,10 @@ using UnityEngine.UI;
 using UnityEngine.XR;
 using InputDevice = UnityEngine.XR.InputDevice;
 using CommonUsages = UnityEngine.XR.CommonUsages;
+
+/// <summary>
+/// Deprecated: Use RadialSelectionJoystick instead
+/// </summary>
 public class RadialSelection : MonoBehaviour
 {
     public enum HandSide { Left, Right }
@@ -290,7 +294,7 @@ public class RadialSelection : MonoBehaviour
 
         if (inputDir.sqrMagnitude > 0.1f)
         {
-            // angle of input direction (0� = right, 90� = up)
+            // angle of input direction (0 deg = right, 90 deg = up)
             float angle = Mathf.Atan2(inputDir.x, inputDir.y) * Mathf.Rad2Deg;
             if (angle < 0) angle += 360f;
 

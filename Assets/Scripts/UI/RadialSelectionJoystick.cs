@@ -219,6 +219,7 @@ public class RadialSelectionJoystick : MonoBehaviour
         }
 
         // Only use keyboard input as fallback when no VR input is detected
+        // Obviously this is only for testing without VR hardware
         if (!hasVRInput && Keyboard.current != null)
         {
             if (handSide == HandSide.Left)
@@ -318,7 +319,7 @@ public class RadialSelectionJoystick : MonoBehaviour
             textRect.anchoredPosition = textPos;
             textRect.sizeDelta = new Vector2(100, 50);
 
-            // ensures text doesn't rotate
+            // Ensures text doesn't rotate
             textRect.localRotation = Quaternion.identity;
 
             spawnedTexts.Add(textObj);
@@ -329,7 +330,7 @@ public class RadialSelectionJoystick : MonoBehaviour
     {
         if (inputMagnitude > joystickThreshold)
         {
-            // angle of input direction (0° = right, 90° = up)
+            // Angle of input direction (0 deg = right, 90 deg = up)
             float angle = Mathf.Atan2(inputDir.x, inputDir.y) * Mathf.Rad2Deg;
             if (angle < 0) angle += 360f;
 
